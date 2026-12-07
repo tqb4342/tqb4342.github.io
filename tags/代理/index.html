@@ -129,10 +129,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -281,7 +284,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-linux/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">797</span>
+        <span class="pv-num">815</span>
       </span>
     </a>
   
@@ -292,7 +295,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-split-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">949</span>
+        <span class="pv-num">968</span>
       </span>
     </a>
   
@@ -303,7 +306,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-dns-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">650</span>
+        <span class="pv-num">664</span>
       </span>
     </a>
   
@@ -314,7 +317,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/sing-box-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">895</span>
+        <span class="pv-num">919</span>
       </span>
     </a>
   
@@ -325,7 +328,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-node-testing/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">807</span>
+        <span class="pv-num">823</span>
       </span>
     </a>
   
@@ -336,7 +339,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-custom-rules/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,365</span>
+        <span class="pv-num">1,387</span>
       </span>
     </a>
   
@@ -347,7 +350,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/mihomo-clash-difference/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">785</span>
+        <span class="pv-num">815</span>
       </span>
     </a>
   
@@ -358,7 +361,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-tun-mode/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">877</span>
+        <span class="pv-num">904</span>
       </span>
     </a>
   
@@ -369,7 +372,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/troubleshooting/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,211</span>
+        <span class="pv-num">1,225</span>
       </span>
     </a>
   
@@ -386,7 +389,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash / Mihomo 自定义规则完全指南：规则写法、分流配置与规则集（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-custom-rules/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,365</span>
+        <span class="pv-num">1,387</span>
       </span>
     </a>
     
@@ -395,7 +398,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash / Mihomo 独立排障指南（按症状排查）</span>
       <span class="archive-row-views" data-pv-path="/troubleshooting/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,211</span>
+        <span class="pv-num">1,225</span>
       </span>
     </a>
     
@@ -404,7 +407,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash 分流详解：开了代理国内网站变慢？怎么让国内流量直连、国外走代理（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-split-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">949</span>
+        <span class="pv-num">968</span>
       </span>
     </a>
     
@@ -413,7 +416,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">sing-box 和 Clash 区别（2026）：值得换吗、怎么用</span>
       <span class="archive-row-views" data-pv-path="/sing-box-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">895</span>
+        <span class="pv-num">919</span>
       </span>
     </a>
     
@@ -422,7 +425,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash TUN 模式是什么？怎么开启？游戏/软件不走代理的终极解法（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-tun-mode/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">877</span>
+        <span class="pv-num">904</span>
       </span>
     </a>
     
@@ -431,7 +434,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash 节点测速完全指南：延迟怎么测、怎么选节点、测速失败与延迟高怎么排查（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-node-testing/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">807</span>
+        <span class="pv-num">823</span>
       </span>
     </a>
     
@@ -440,7 +443,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Linux科学上网教程：mihomo命令行翻墙与机场订阅导入（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-linux/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">797</span>
+        <span class="pv-num">815</span>
       </span>
     </a>
     
@@ -449,7 +452,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Mihomo 是什么？Mihomo 和 Clash 有什么区别？（2026 最新版）</span>
       <span class="archive-row-views" data-pv-path="/mihomo-clash-difference/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">785</span>
+        <span class="pv-num">815</span>
       </span>
     </a>
     
@@ -458,7 +461,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash DNS 配置完全指南：fake-ip 是什么、DNS 泄露与「能连上却打不开网页」怎么解决（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-dns-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">650</span>
+        <span class="pv-num">664</span>
       </span>
     </a>
     
@@ -2766,7 +2769,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

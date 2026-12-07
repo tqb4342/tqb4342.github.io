@@ -129,10 +129,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -281,7 +284,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/telegram-bot-dev/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">114</span>
+        <span class="pv-num">121</span>
       </span>
     </a>
   
@@ -298,7 +301,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/CS-Classic-Books/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,792</span>
+        <span class="pv-num">1,795</span>
       </span>
     </a>
   
@@ -309,7 +312,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/python爬虫教程/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">6,818</span>
+        <span class="pv-num">6,820</span>
       </span>
     </a>
   
@@ -320,7 +323,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Python-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,604</span>
+        <span class="pv-num">1,608</span>
       </span>
     </a>
   
@@ -331,7 +334,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/What-is-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">19,038</span>
+        <span class="pv-num">19,143</span>
       </span>
     </a>
   
@@ -342,7 +345,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/python-yeild/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">18,539</span>
+        <span class="pv-num">18,643</span>
       </span>
     </a>
   
@@ -353,7 +356,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Python-base/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,321</span>
+        <span class="pv-num">2,327</span>
       </span>
     </a>
   
@@ -364,7 +367,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/python-Blog/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,408</span>
+        <span class="pv-num">1,413</span>
       </span>
     </a>
   
@@ -375,7 +378,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/How2learn-Python？/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,421</span>
+        <span class="pv-num">2,422</span>
       </span>
     </a>
   
@@ -392,7 +395,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">你应该知道什么是爬虫？</span>
       <span class="archive-row-views" data-pv-path="/What-is-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">19,038</span>
+        <span class="pv-num">19,143</span>
       </span>
     </a>
     
@@ -401,7 +404,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">彻底理解python中的yeild</span>
       <span class="archive-row-views" data-pv-path="/python-yeild/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">18,539</span>
+        <span class="pv-num">18,643</span>
       </span>
     </a>
     
@@ -410,7 +413,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">牛逼，看完它，你就会全网爬虫了</span>
       <span class="archive-row-views" data-pv-path="/python爬虫教程/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">6,818</span>
+        <span class="pv-num">6,820</span>
       </span>
     </a>
     
@@ -419,7 +422,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">怎么学习Python？</span>
       <span class="archive-row-views" data-pv-path="/How2learn-Python？/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,421</span>
+        <span class="pv-num">2,422</span>
       </span>
     </a>
     
@@ -428,7 +431,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Python基础知识总结</span>
       <span class="archive-row-views" data-pv-path="/Python-base/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,321</span>
+        <span class="pv-num">2,327</span>
       </span>
     </a>
     
@@ -437,7 +440,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">计算机专业必读哪些经典书籍？</span>
       <span class="archive-row-views" data-pv-path="/CS-Classic-Books/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,792</span>
+        <span class="pv-num">1,795</span>
       </span>
     </a>
     
@@ -446,7 +449,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Python爬虫基础知识总结</span>
       <span class="archive-row-views" data-pv-path="/Python-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,604</span>
+        <span class="pv-num">1,608</span>
       </span>
     </a>
     
@@ -455,7 +458,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">学习Python的博客</span>
       <span class="archive-row-views" data-pv-path="/python-Blog/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,408</span>
+        <span class="pv-num">1,413</span>
       </span>
     </a>
     
@@ -464,7 +467,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Telegram机器人开发教程：BotFather建bot到Python自动回复（2026）</span>
       <span class="archive-row-views" data-pv-path="/telegram-bot-dev/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">114</span>
+        <span class="pv-num">121</span>
       </span>
     </a>
     
@@ -2772,7 +2775,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

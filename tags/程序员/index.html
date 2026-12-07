@@ -129,10 +129,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -281,7 +284,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/software-copyright/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">7,347</span>
+        <span class="pv-num">7,353</span>
       </span>
     </a>
   
@@ -298,7 +301,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Golang-book-recommend/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,827</span>
+        <span class="pv-num">1,829</span>
       </span>
     </a>
   
@@ -309,7 +312,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Golang-learning/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,822</span>
+        <span class="pv-num">1,826</span>
       </span>
     </a>
   
@@ -320,7 +323,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Computer-for-another-major/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">152</span>
+        <span class="pv-num">153</span>
       </span>
     </a>
   
@@ -331,7 +334,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/coder-source/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,556</span>
+        <span class="pv-num">1,561</span>
       </span>
     </a>
   
@@ -348,7 +351,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">软件著作权申请流程详解：2026年3月新规材料清单、填报步骤与避坑指南</span>
       <span class="archive-row-views" data-pv-path="/software-copyright/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">7,347</span>
+        <span class="pv-num">7,353</span>
       </span>
     </a>
     
@@ -357,7 +360,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Go语言学习资料汇总！</span>
       <span class="archive-row-views" data-pv-path="/Golang-book-recommend/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,827</span>
+        <span class="pv-num">1,829</span>
       </span>
     </a>
     
@@ -366,7 +369,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Go 语言学习路线指南</span>
       <span class="archive-row-views" data-pv-path="/Golang-learning/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,822</span>
+        <span class="pv-num">1,826</span>
       </span>
     </a>
     
@@ -375,7 +378,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">知乎万赞程序员学习资料，盘它！！！</span>
       <span class="archive-row-views" data-pv-path="/coder-source/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,556</span>
+        <span class="pv-num">1,561</span>
       </span>
     </a>
     
@@ -384,7 +387,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">我是学计算机的，觉得自己很弱，要不要考虑换个专业？</span>
       <span class="archive-row-views" data-pv-path="/Computer-for-another-major/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">152</span>
+        <span class="pv-num">153</span>
       </span>
     </a>
     
@@ -2692,7 +2695,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

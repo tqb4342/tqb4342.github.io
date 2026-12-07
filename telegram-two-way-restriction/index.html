@@ -254,10 +254,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -662,6 +665,15 @@ var _hmt = _hmt || [];
   <div class="comment-card-title">评论</div>
   
   <div id="tcomment"></div>
+  
+  
+  <div id="tcomment-fallback" style="display:none;padding:14px 16px;border:1px dashed rgba(128,128,128,.45);border-radius:8px;font-size:14px;line-height:1.85;color:inherit;">
+    <p style="margin:0;">评论功能维护中，预计 12 月 21 日恢复。急事可以通过 Telegram 找我。</p>
+    
+    <p style="margin:6px 0 0;"><a href="/telegram-guide/">去 Telegram 交流</a></p>
+    
+  </div>
+  
 
   <script>
     // 与 valine.ejs 同架构：不能用 window.onload（hexo-offline-popup 的
@@ -669,14 +681,62 @@ var _hmt = _hmt || [];
     // 阅读量：twikoo.init() 会自动调 COUNTER_GET（自增 + 查询），并把结果填进
     // #twikoo_visitors 元素（post.ejs 已挂 id）；localhost 下自动不计数。
     // 不要在这里再手动发 COUNTER_GET——会双计数。
+
+    // 降级：把 Twikoo 的原始报错换成友好提示，并隐藏失败的评论区与 "--" 阅读量
+    var _showTcommentFallback = function () {
+      var fb = document.getElementById('tcomment-fallback');
+      if (!fb || fb.getAttribute('data-shown') === '1') return;
+      fb.setAttribute('data-shown', '1');
+      fb.style.display = 'block';
+      var box = document.getElementById('tcomment');
+      if (box) box.style.display = 'none';
+      // 阅读量取不到时是 "--"，留着像坏掉，一并隐藏（连同前面的分隔点）
+      var vs = document.querySelectorAll('.meta-views');
+      for (var i = 0; i < vs.length; i++) {
+        vs[i].style.display = 'none';
+        var sep = vs[i].previousElementSibling;
+        if (sep && sep.classList && sep.classList.contains('meta-sep')) sep.style.display = 'none';
+      }
+    };
+    // 评论其实加载成功了就撤掉降级块（应对「慢但没坏」的情况）
+    var _clearTcommentFallback = function () {
+      var fb = document.getElementById('tcomment-fallback');
+      if (!fb) return;
+      fb.style.display = 'none';
+      fb.removeAttribute('data-shown');
+    };
+    var _tcommentReady = function () {
+      var box = document.getElementById('tcomment');
+      return !!(box && box.querySelector('.tk-submit, .tk-comments, .tk-comment'));
+    };
+    // 兜底：9 秒后仍没渲染出评论框就判定后端不可用（init 的 Promise 兜不住 CDN 半死的情况）
+    setTimeout(function () {
+      if (_tcommentReady()) _clearTcommentFallback();
+      else _showTcommentFallback();
+    }, 9000);
+    // 慢加载场景：评论框迟到出现时撤销降级块
+    if (window.MutationObserver) {
+      var _box = document.getElementById('tcomment');
+      if (_box) {
+        new MutationObserver(function () {
+          if (_tcommentReady()) _clearTcommentFallback();
+        }).observe(_box, { childList: true, subtree: true });
+      }
+    }
+
     loadScript("https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js", function () {
-      twikoo.init({
-        envId: 'https://tqb-twikoo.netlify.app/.netlify/functions/twikoo',
-        el: '#tcomment',
-        // path 原样传 location.pathname，与 counter 库中 /slug/ 形态一致
-        path: window.location.pathname,
-        lang: 'zh-CN'
-      });
+      try {
+        var _p = twikoo.init({
+          envId: 'https://tqb-twikoo.netlify.app/.netlify/functions/twikoo',
+          el: '#tcomment',
+          // path 原样传 location.pathname，与 counter 库中 /slug/ 形态一致
+          path: window.location.pathname,
+          lang: 'zh-CN'
+        });
+        if (_p && typeof _p.catch === 'function') _p.catch(_showTcommentFallback);
+      } catch (e) {
+        _showTcommentFallback();
+      }
       // 阅读量数字千分位格式化（33241 → 33,241）
       // 必须带 f !== t 守卫：<1000 的数字格式化后不变，无守卫会在
       // MutationObserver 里「赋值→触发→再赋值」无限循环冻死页面
@@ -692,7 +752,7 @@ var _hmt = _hmt || [];
         _fmt();
         new MutationObserver(_fmt).observe(_vEl, { childList: true });
       }
-    });
+    }, _showTcommentFallback);
   </script>
 
 
@@ -1044,7 +1104,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

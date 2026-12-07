@@ -127,10 +127,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -279,7 +282,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/推荐几个在线学习SQL的网站！/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,755</span>
+        <span class="pv-num">2,758</span>
       </span>
     </a>
   
@@ -290,7 +293,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/6-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">4,761</span>
+        <span class="pv-num">4,765</span>
       </span>
     </a>
   
@@ -307,7 +310,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/How-to-teach-yourself-programming/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,801</span>
+        <span class="pv-num">1,803</span>
       </span>
     </a>
   
@@ -318,7 +321,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Golang-book-recommend/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,827</span>
+        <span class="pv-num">1,829</span>
       </span>
     </a>
   
@@ -329,7 +332,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Golang-learning/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,822</span>
+        <span class="pv-num">1,826</span>
       </span>
     </a>
   
@@ -340,7 +343,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/alibaba-Java/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">18,517</span>
+        <span class="pv-num">18,626</span>
       </span>
     </a>
   
@@ -351,7 +354,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Java-learing-map/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,853</span>
+        <span class="pv-num">1,854</span>
       </span>
     </a>
   
@@ -362,7 +365,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/leetcode-Java/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,107</span>
+        <span class="pv-num">2,111</span>
       </span>
     </a>
   
@@ -373,7 +376,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Branch-and-bound/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,383</span>
+        <span class="pv-num">1,389</span>
       </span>
     </a>
   
@@ -384,7 +387,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/Backtracking/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,097</span>
+        <span class="pv-num">1,100</span>
       </span>
     </a>
   
@@ -401,7 +404,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">计算机专业电子书下载_程序员免费高清PDF书籍_IT类相关书籍汇总</span>
       <span class="archive-row-views" data-pv-path="/CSBook001/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">376,664</span>
+        <span class="pv-num">376,716</span>
       </span>
     </a>
     
@@ -410,7 +413,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Linux电子书_Linux书籍_高清PDF下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook005/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">23,603</span>
+        <span class="pv-num">23,714</span>
       </span>
     </a>
     
@@ -419,7 +422,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">你应该知道什么是爬虫？</span>
       <span class="archive-row-views" data-pv-path="/What-is-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">19,038</span>
+        <span class="pv-num">19,143</span>
       </span>
     </a>
     
@@ -428,7 +431,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">彻底理解python中的yeild</span>
       <span class="archive-row-views" data-pv-path="/python-yeild/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">18,539</span>
+        <span class="pv-num">18,643</span>
       </span>
     </a>
     
@@ -437,7 +440,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">《阿里巴巴Java开发手册》开放下载！！！</span>
       <span class="archive-row-views" data-pv-path="/alibaba-Java/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">18,517</span>
+        <span class="pv-num">18,626</span>
       </span>
     </a>
     
@@ -446,7 +449,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Python电子书_文档教程_高清PDF下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook003/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">9,400</span>
+        <span class="pv-num">9,410</span>
       </span>
     </a>
     
@@ -455,7 +458,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">C/C++电子书_文档教程_高清PDF下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook004/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">7,764</span>
+        <span class="pv-num">7,778</span>
       </span>
     </a>
     
@@ -464,7 +467,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">软件著作权申请流程详解：2026年3月新规材料清单、填报步骤与避坑指南</span>
       <span class="archive-row-views" data-pv-path="/software-copyright/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">7,347</span>
+        <span class="pv-num">7,353</span>
       </span>
     </a>
     
@@ -473,7 +476,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">牛逼，看完它，你就会全网爬虫了</span>
       <span class="archive-row-views" data-pv-path="/python爬虫教程/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">6,818</span>
+        <span class="pv-num">6,820</span>
       </span>
     </a>
     
@@ -482,7 +485,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员常用的电子书下载！</span>
       <span class="archive-row-views" data-pv-path="/E-book-download-commonly-used-by-programmers/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">5,556</span>
+        <span class="pv-num">5,558</span>
       </span>
     </a>
     
@@ -491,7 +494,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Java电子书_文档教程_高清PDF下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook002/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">4,840</span>
+        <span class="pv-num">4,846</span>
       </span>
     </a>
     
@@ -500,7 +503,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">推荐10个堪称神器的网站</span>
       <span class="archive-row-views" data-pv-path="/6-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">4,761</span>
+        <span class="pv-num">4,765</span>
       </span>
     </a>
     
@@ -509,7 +512,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">机器学习，人工智能经典必读电子书（PDF）下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook008/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">4,072</span>
+        <span class="pv-num">4,082</span>
       </span>
     </a>
     
@@ -518,7 +521,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">百度搜索技巧</span>
       <span class="archive-row-views" data-pv-path="/baidu-search/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">3,368</span>
+        <span class="pv-num">3,474</span>
       </span>
     </a>
     
@@ -527,7 +530,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">MYSQL、MongoDB数据库经典电子书下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook010/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,861</span>
+        <span class="pv-num">2,869</span>
       </span>
     </a>
     
@@ -536,7 +539,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">推荐几个在线学习SQL的网站！</span>
       <span class="archive-row-views" data-pv-path="/推荐几个在线学习SQL的网站！/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,755</span>
+        <span class="pv-num">2,758</span>
       </span>
     </a>
     
@@ -545,7 +548,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">五大常用算法之：分治算法</span>
       <span class="archive-row-views" data-pv-path="/Divide-and-conquer-algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,646</span>
+        <span class="pv-num">2,649</span>
       </span>
     </a>
     
@@ -554,7 +557,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">C语言中的Dll详解</span>
       <span class="archive-row-views" data-pv-path="/Dll/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,532</span>
+        <span class="pv-num">2,537</span>
       </span>
     </a>
     
@@ -563,7 +566,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">推荐几个比较优秀的Java开源项目</span>
       <span class="archive-row-views" data-pv-path="/Java-project/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,431</span>
+        <span class="pv-num">2,435</span>
       </span>
     </a>
     
@@ -572,7 +575,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">怎么学习Python？</span>
       <span class="archive-row-views" data-pv-path="/How2learn-Python？/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,421</span>
+        <span class="pv-num">2,422</span>
       </span>
     </a>
     
@@ -581,7 +584,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Python基础知识总结</span>
       <span class="archive-row-views" data-pv-path="/Python-base/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,321</span>
+        <span class="pv-num">2,327</span>
       </span>
     </a>
     
@@ -590,7 +593,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">国产 API 神器Eolink，太强了！</span>
       <span class="archive-row-views" data-pv-path="/Eolink/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,315</span>
+        <span class="pv-num">2,321</span>
       </span>
     </a>
     
@@ -599,7 +602,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">数据结构与算法相关书籍_PDF电子版下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook006/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,284</span>
+        <span class="pv-num">2,299</span>
       </span>
     </a>
     
@@ -608,7 +611,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Go语言经典电子书pdf下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook011/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,212</span>
+        <span class="pv-num">2,216</span>
       </span>
     </a>
     
@@ -617,7 +620,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">算法刷题笔记，Java版终于来了！！！</span>
       <span class="archive-row-views" data-pv-path="/leetcode-Java/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,107</span>
+        <span class="pv-num">2,111</span>
       </span>
     </a>
     
@@ -626,7 +629,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">有哪些优秀的个人技术博客网站？</span>
       <span class="archive-row-views" data-pv-path="/Personal-technology-blog-site/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,104</span>
+        <span class="pv-num">2,109</span>
       </span>
     </a>
     
@@ -635,7 +638,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">计算机基础_操作系统_汇编语言_计算机网络-电子书PDF下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook007/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,031</span>
+        <span class="pv-num">2,039</span>
       </span>
     </a>
     
@@ -644,7 +647,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">靠这几本算法书，成功拿下大厂offer！</span>
       <span class="archive-row-views" data-pv-path="/10-algorithm-book/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">2,002</span>
+        <span class="pv-num">2,006</span>
       </span>
     </a>
     
@@ -653,7 +656,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">深入理解Java中的List、Set与Map集合</span>
       <span class="archive-row-views" data-pv-path="/java-Set-Map/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,891</span>
+        <span class="pv-num">1,896</span>
       </span>
     </a>
     
@@ -662,7 +665,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Java面试题--基础知识汇总(一)</span>
       <span class="archive-row-views" data-pv-path="/Java-interview01/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,869</span>
+        <span class="pv-num">1,872</span>
       </span>
     </a>
     
@@ -671,7 +674,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">万字 Java 知识地图手册！</span>
       <span class="archive-row-views" data-pv-path="/Java-learing-map/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,853</span>
+        <span class="pv-num">1,854</span>
       </span>
     </a>
     
@@ -680,7 +683,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">编程学习，这些官网和官方文档你一定要收藏！</span>
       <span class="archive-row-views" data-pv-path="/Net-and-official-documents/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,847</span>
+        <span class="pv-num">1,848</span>
       </span>
     </a>
     
@@ -689,7 +692,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Go语言学习资料汇总！</span>
       <span class="archive-row-views" data-pv-path="/Golang-book-recommend/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,827</span>
+        <span class="pv-num">1,829</span>
       </span>
     </a>
     
@@ -698,7 +701,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Go 语言学习路线指南</span>
       <span class="archive-row-views" data-pv-path="/Golang-learning/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,822</span>
+        <span class="pv-num">1,826</span>
       </span>
     </a>
     
@@ -707,7 +710,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">如何自学编程？</span>
       <span class="archive-row-views" data-pv-path="/How-to-teach-yourself-programming/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,801</span>
+        <span class="pv-num">1,803</span>
       </span>
     </a>
     
@@ -716,7 +719,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Python爬虫基础知识总结</span>
       <span class="archive-row-views" data-pv-path="/Python-crawler/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,604</span>
+        <span class="pv-num">1,608</span>
       </span>
     </a>
     
@@ -725,7 +728,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">五大常用算法之：贪心算法</span>
       <span class="archive-row-views" data-pv-path="/Greedy-Algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,564</span>
+        <span class="pv-num">1,565</span>
       </span>
     </a>
     
@@ -734,7 +737,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员必看的视频教程网站！</span>
       <span class="archive-row-views" data-pv-path="/coder-videos-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,539</span>
+        <span class="pv-num">1,541</span>
       </span>
     </a>
     
@@ -743,7 +746,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员必逛的国外技术博客社区！</span>
       <span class="archive-row-views" data-pv-path="/Foreign-technology-blog-community/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,472</span>
+        <span class="pv-num">1,478</span>
       </span>
     </a>
     
@@ -752,7 +755,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">五大常用算法之：分支限界法</span>
       <span class="archive-row-views" data-pv-path="/Branch-and-bound/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,383</span>
+        <span class="pv-num">1,389</span>
       </span>
     </a>
     
@@ -761,7 +764,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员面试相关经典书籍免费下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook012/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,352</span>
+        <span class="pv-num">1,356</span>
       </span>
     </a>
     
@@ -770,7 +773,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">有哪些程序员经常逛的博客网站？</span>
       <span class="archive-row-views" data-pv-path="/coder-blog-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,335</span>
+        <span class="pv-num">1,342</span>
       </span>
     </a>
     
@@ -779,7 +782,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">私藏的十个网站：系统镜像与实用工具</span>
       <span class="archive-row-views" data-pv-path="/10-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,316</span>
+        <span class="pv-num">1,320</span>
       </span>
     </a>
     
@@ -788,7 +791,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">五大常用算法之：动态规划算法</span>
       <span class="archive-row-views" data-pv-path="/Dynamic-programming-algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,282</span>
+        <span class="pv-num">1,283</span>
       </span>
     </a>
     
@@ -797,7 +800,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">计算机设计模式经典图书电子书下载</span>
       <span class="archive-row-views" data-pv-path="/CSBook009/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,246</span>
+        <span class="pv-num">1,252</span>
       </span>
     </a>
     
@@ -806,7 +809,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Matlab实现Graph cut算法</span>
       <span class="archive-row-views" data-pv-path="/Matlab-Graph-cut/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,138</span>
+        <span class="pv-num">1,142</span>
       </span>
     </a>
     
@@ -815,7 +818,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员必须掌握哪些算法？</span>
       <span class="archive-row-views" data-pv-path="/algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,112</span>
+        <span class="pv-num">1,115</span>
       </span>
     </a>
     
@@ -824,7 +827,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">推荐7款好用的终端工具</span>
       <span class="archive-row-views" data-pv-path="/7-terminal-tools/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,105</span>
+        <span class="pv-num">1,112</span>
       </span>
     </a>
     
@@ -833,7 +836,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">五大常用算法之：回溯算法</span>
       <span class="archive-row-views" data-pv-path="/Backtracking/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,097</span>
+        <span class="pv-num">1,100</span>
       </span>
     </a>
     
@@ -842,7 +845,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">有哪些程序员一定要知道的开源社区以及刷题网站？</span>
       <span class="archive-row-views" data-pv-path="/Open-source-community-and-rewriting-website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,038</span>
+        <span class="pv-num">1,040</span>
       </span>
     </a>
     
@@ -851,7 +854,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">程序员常用的12个技术教程网站！</span>
       <span class="archive-row-views" data-pv-path="/12-technical-tutorial-sites/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,014</span>
+        <span class="pv-num">1,017</span>
       </span>
     </a>
     
@@ -860,7 +863,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">EditPlus软件的安装、激活和配置过程分享</span>
       <span class="archive-row-views" data-pv-path="/EditPlus软件的安装、激活和配置过程分享/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">970</span>
+        <span class="pv-num">973</span>
       </span>
     </a>
     
@@ -869,7 +872,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">字符串匹配之kmp算法-C语言实现</span>
       <span class="archive-row-views" data-pv-path="/kmp-algorithms/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">680</span>
+        <span class="pv-num">683</span>
       </span>
     </a>
     
@@ -878,7 +881,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">浅谈三种加密算法【DES、IDEA、MD5】</span>
       <span class="archive-row-views" data-pv-path="/Encryption-Algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">661</span>
+        <span class="pv-num">663</span>
       </span>
     </a>
     
@@ -887,7 +890,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">推荐一款特别厉害的在线工具，程序员的百宝箱</span>
       <span class="archive-row-views" data-pv-path="/Programmer-treasure-chest/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">654</span>
+        <span class="pv-num">655</span>
       </span>
     </a>
     
@@ -896,7 +899,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">十个在线效率网站推荐：文件传输与实用工具</span>
       <span class="archive-row-views" data-pv-path="/10website/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">451</span>
+        <span class="pv-num">454</span>
       </span>
     </a>
     
@@ -905,7 +908,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">值得安装的 Chrome 插件推荐：常用浏览器扩展合集</span>
       <span class="archive-row-views" data-pv-path="/chrome-crx-intruduce/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">429</span>
+        <span class="pv-num">430</span>
       </span>
     </a>
     
@@ -914,7 +917,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">归并排序的原理及时间复杂度</span>
       <span class="archive-row-views" data-pv-path="/Merge-sort-algorithm/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">402</span>
+        <span class="pv-num">404</span>
       </span>
     </a>
     
@@ -923,7 +926,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">C/C++、Java和Python开发工具一网打尽</span>
       <span class="archive-row-views" data-pv-path="/C-Java-DevelopTools/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">328</span>
+        <span class="pv-num">329</span>
       </span>
     </a>
     
@@ -932,7 +935,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Chrome 插件怎么安装：crx 文件安装方法详解</span>
       <span class="archive-row-views" data-pv-path="/Chrome-crx/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">289</span>
+        <span class="pv-num">290</span>
       </span>
     </a>
     
@@ -941,7 +944,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Github双因素身份验证（2FA）注册教程</span>
       <span class="archive-row-views" data-pv-path="/GitHub-2FA/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">264</span>
+        <span class="pv-num">268</span>
       </span>
     </a>
     
@@ -950,7 +953,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">无意中发现一位大佬的算法刷题pdf笔记</span>
       <span class="archive-row-views" data-pv-path="/halfrost/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">257</span>
+        <span class="pv-num">262</span>
       </span>
     </a>
     
@@ -959,7 +962,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Marching Cubes之三维等值面提取算法（Dual Contouring）</span>
       <span class="archive-row-views" data-pv-path="/Marching-Cubes/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">248</span>
+        <span class="pv-num">250</span>
       </span>
     </a>
     
@@ -968,7 +971,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">八大经典排序算法--Java实现</span>
       <span class="archive-row-views" data-pv-path="/Eight-sorting-algorithms/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">241</span>
+        <span class="pv-num">242</span>
       </span>
     </a>
     
@@ -977,7 +980,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">PicGo + Gitee(码云)实现markdown图床，Typora配置PicGo</span>
       <span class="archive-row-views" data-pv-path="/PicGo-Gitee/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">238</span>
+        <span class="pv-num">241</span>
       </span>
     </a>
     
@@ -986,7 +989,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Java开发工具下载</span>
       <span class="archive-row-views" data-pv-path="/Java-development-tools/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">208</span>
+        <span class="pv-num">210</span>
       </span>
     </a>
     
@@ -995,7 +998,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">数据结构之二叉树的四种遍历方法</span>
       <span class="archive-row-views" data-pv-path="/Binary-tree-traversal/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">170</span>
+        <span class="pv-num">171</span>
       </span>
     </a>
     
@@ -1004,7 +1007,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">面试背了八大排序，工作几年后发现大部分用不上</span>
       <span class="archive-row-views" data-pv-path="/v2ex-eight-sorting-post/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">75</span>
+        <span class="pv-num">77</span>
       </span>
     </a>
     
@@ -3341,7 +3344,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

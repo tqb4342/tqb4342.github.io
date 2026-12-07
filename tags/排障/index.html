@@ -129,10 +129,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -281,7 +284,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/clash-dns-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">650</span>
+        <span class="pv-num">664</span>
       </span>
     </a>
   
@@ -292,7 +295,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/troubleshooting/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,211</span>
+        <span class="pv-num">1,225</span>
       </span>
     </a>
   
@@ -309,7 +312,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash / Mihomo 独立排障指南（按症状排查）</span>
       <span class="archive-row-views" data-pv-path="/troubleshooting/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,211</span>
+        <span class="pv-num">1,225</span>
       </span>
     </a>
     
@@ -318,7 +321,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">Clash DNS 配置完全指南：fake-ip 是什么、DNS 泄露与「能连上却打不开网页」怎么解决（2026）</span>
       <span class="archive-row-views" data-pv-path="/clash-dns-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">650</span>
+        <span class="pv-num">664</span>
       </span>
     </a>
     
@@ -2626,7 +2629,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

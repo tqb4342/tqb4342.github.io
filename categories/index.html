@@ -127,10 +127,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -260,22 +263,22 @@ var _hmt = _hmt || [];
   
   <a href="/categories/科学上网" class="categories-page-list-item" style="margin-top: 0;">
     <span class="categories-page-name">科学上网</span>
-    <span class="categories-page-list-item-total">82 篇 · 总阅读 371,224</span>
+    <span class="categories-page-list-item-total">82 篇 · 总阅读 373,181</span>
   </a>
   
   <a href="/categories/编程学习" class="categories-page-list-item" style="margin-top: 0;">
     <span class="categories-page-name">编程学习</span>
-    <span class="categories-page-list-item-total">68 篇 · 总阅读 583,381</span>
+    <span class="categories-page-list-item-total">68 篇 · 总阅读 584,216</span>
   </a>
   
   <a href="/categories/AI大模型" class="categories-page-list-item" style="margin-top: 0;">
     <span class="categories-page-name">AI大模型</span>
-    <span class="categories-page-list-item-total">40 篇 · 总阅读 24,502</span>
+    <span class="categories-page-list-item-total">40 篇 · 总阅读 24,928</span>
   </a>
   
   <a href="/categories/海外热门" class="categories-page-list-item" style="margin-top: 0;">
     <span class="categories-page-name">海外热门</span>
-    <span class="categories-page-list-item-total">29 篇 · 总阅读 31,378</span>
+    <span class="categories-page-list-item-total">29 篇 · 总阅读 33,359</span>
   </a>
   
 </div></main>
@@ -2469,7 +2472,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

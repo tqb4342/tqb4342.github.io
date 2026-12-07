@@ -129,10 +129,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -281,7 +284,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/vmess-vless-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">818</span>
+        <span class="pv-num">842</span>
       </span>
     </a>
   
@@ -292,7 +295,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/ip-purity-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">475</span>
+        <span class="pv-num">497</span>
       </span>
     </a>
   
@@ -303,7 +306,7 @@ var _hmt = _hmt || [];
       
       <span class="archive-row-views" data-pv-path="/airport-rate-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,046</span>
+        <span class="pv-num">1,079</span>
       </span>
     </a>
   
@@ -320,7 +323,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">机场倍率与流量计费完全指南：节点后面的 x0.5、x2、x3 到底什么意思（2026）</span>
       <span class="archive-row-views" data-pv-path="/airport-rate-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">1,046</span>
+        <span class="pv-num">1,079</span>
       </span>
     </a>
     
@@ -329,7 +332,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">vmess vless 是什么（2026）：节点链接怎么用与导入 Clash 教程</span>
       <span class="archive-row-views" data-pv-path="/vmess-vless-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">818</span>
+        <span class="pv-num">842</span>
       </span>
     </a>
     
@@ -338,7 +341,7 @@ var _hmt = _hmt || [];
       <span class="hot-title">IP 纯净度怎么看：ChatGPT 报异常、Netflix 不解锁的节点问题怎么排查（2026）</span>
       <span class="archive-row-views" data-pv-path="/ip-purity-guide/">
         <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-        <span class="pv-num">475</span>
+        <span class="pv-num">497</span>
       </span>
     </a>
     
@@ -2646,7 +2649,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

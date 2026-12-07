@@ -127,10 +127,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -872,12 +875,12 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">可灵<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/AI安全/" title="AI安全">
-        <div class="tags-list-item">AI安全<span class="tags-list-count">1</span></div>
-      </a>
-      
       <a href="/tags/Grok/" title="Grok">
         <div class="tags-list-item">Grok<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/AI安全/" title="AI安全">
+        <div class="tags-list-item">AI安全<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/AI写作/" title="AI写作">
@@ -920,6 +923,10 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">自建机场<span class="tags-list-count">1</span></div>
       </a>
       
+      <a href="/tags/新手入门/" title="新手入门">
+        <div class="tags-list-item">新手入门<span class="tags-list-count">1</span></div>
+      </a>
+      
       <a href="/tags/Clash-for-Windows/" title="Clash for Windows">
         <div class="tags-list-item">Clash for Windows<span class="tags-list-count">1</span></div>
       </a>
@@ -934,10 +941,6 @@ var _hmt = _hmt || [];
       
       <a href="/tags/迁移/" title="迁移">
         <div class="tags-list-item">迁移<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/新手入门/" title="新手入门">
-        <div class="tags-list-item">新手入门<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/ChatGPT-Plus/" title="ChatGPT Plus">
@@ -1004,16 +1007,16 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">翻墙工具<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/systemd/" title="systemd">
-        <div class="tags-list-item">systemd<span class="tags-list-count">1</span></div>
-      </a>
-      
       <a href="/tags/Clash配置/" title="Clash配置">
         <div class="tags-list-item">Clash配置<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/Clash订阅/" title="Clash订阅">
         <div class="tags-list-item">Clash订阅<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/systemd/" title="systemd">
+        <div class="tags-list-item">systemd<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/测速/" title="测速">
@@ -1116,10 +1119,6 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">服务器<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/Discord注册/" title="Discord注册">
-        <div class="tags-list-item">Discord注册<span class="tags-list-count">1</span></div>
-      </a>
-      
       <a href="/tags/Discord中文/" title="Discord中文">
         <div class="tags-list-item">Discord中文<span class="tags-list-count">1</span></div>
       </a>
@@ -1130,6 +1129,10 @@ var _hmt = _hmt || [];
       
       <a href="/tags/语言设置/" title="语言设置">
         <div class="tags-list-item">语言设置<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/Discord注册/" title="Discord注册">
+        <div class="tags-list-item">Discord注册<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/AI办公/" title="AI办公">
@@ -1184,6 +1187,18 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">iOS翻墙<span class="tags-list-count">1</span></div>
       </a>
       
+      <a href="/tags/翻墙后能干什么/" title="翻墙后能干什么">
+        <div class="tags-list-item">翻墙后能干什么<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/翻墙有什么用/" title="翻墙有什么用">
+        <div class="tags-list-item">翻墙有什么用<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/海外App/" title="海外App">
+        <div class="tags-list-item">海外App<span class="tags-list-count">1</span></div>
+      </a>
+      
       <a href="/tags/外贸VPN/" title="外贸VPN">
         <div class="tags-list-item">外贸VPN<span class="tags-list-count">1</span></div>
       </a>
@@ -1196,16 +1211,16 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">账号防关联<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/翻墙后能干什么/" title="翻墙后能干什么">
-        <div class="tags-list-item">翻墙后能干什么<span class="tags-list-count">1</span></div>
+      <a href="/tags/Gemini-4/" title="Gemini 4">
+        <div class="tags-list-item">Gemini 4<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/翻墙有什么用/" title="翻墙有什么用">
-        <div class="tags-list-item">翻墙有什么用<span class="tags-list-count">1</span></div>
+      <a href="/tags/Argon/" title="Argon">
+        <div class="tags-list-item">Argon<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/海外App/" title="海外App">
-        <div class="tags-list-item">海外App<span class="tags-list-count">1</span></div>
+      <a href="/tags/Google/" title="Google">
+        <div class="tags-list-item">Google<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/GitHub-Pages/" title="GitHub Pages">
@@ -1242,18 +1257,6 @@ var _hmt = _hmt || [];
       
       <a href="/tags/Vercel/" title="Vercel">
         <div class="tags-list-item">Vercel<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/Gemini-4/" title="Gemini 4">
-        <div class="tags-list-item">Gemini 4<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/Argon/" title="Argon">
-        <div class="tags-list-item">Argon<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/Google/" title="Google">
-        <div class="tags-list-item">Google<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/GPT-Images/" title="GPT Images">
@@ -1384,12 +1387,12 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">科学上网教程<span class="tags-list-count">1</span></div>
       </a>
       
-      <a href="/tags/挂梯子/" title="挂梯子">
-        <div class="tags-list-item">挂梯子<span class="tags-list-count">1</span></div>
-      </a>
-      
       <a href="/tags/机场评测/" title="机场评测">
         <div class="tags-list-item">机场评测<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/挂梯子/" title="挂梯子">
+        <div class="tags-list-item">挂梯子<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/知识管理/" title="知识管理">
@@ -1660,6 +1663,14 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">Bot API<span class="tags-list-count">1</span></div>
       </a>
       
+      <a href="/tags/资源群/" title="资源群">
+        <div class="tags-list-item">资源群<span class="tags-list-count">1</span></div>
+      </a>
+      
+      <a href="/tags/导航/" title="导航">
+        <div class="tags-list-item">导航<span class="tags-list-count">1</span></div>
+      </a>
+      
       <a href="/tags/下载注册/" title="下载注册">
         <div class="tags-list-item">下载注册<span class="tags-list-count">1</span></div>
       </a>
@@ -1676,16 +1687,16 @@ var _hmt = _hmt || [];
         <div class="tags-list-item">找群组<span class="tags-list-count">1</span></div>
       </a>
       
+      <a href="/tags/语言包/" title="语言包">
+        <div class="tags-list-item">语言包<span class="tags-list-count">1</span></div>
+      </a>
+      
       <a href="/tags/接码/" title="接码">
         <div class="tags-list-item">接码<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/验证码/" title="验证码">
         <div class="tags-list-item">验证码<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/语言包/" title="语言包">
-        <div class="tags-list-item">语言包<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/实用技巧/" title="实用技巧">
@@ -1734,14 +1745,6 @@ var _hmt = _hmt || [];
       
       <a href="/tags/梯子推荐/" title="梯子推荐">
         <div class="tags-list-item">梯子推荐<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/资源群/" title="资源群">
-        <div class="tags-list-item">资源群<span class="tags-list-count">1</span></div>
-      </a>
-      
-      <a href="/tags/导航/" title="导航">
-        <div class="tags-list-item">导航<span class="tags-list-count">1</span></div>
       </a>
       
       <a href="/tags/X/" title="X">
@@ -4002,7 +4005,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

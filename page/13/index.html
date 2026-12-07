@@ -127,10 +127,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -291,7 +294,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/mobile-vpn/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">5,360</span>
+          <span class="post-meta-views-num pv-num">5,382</span>
         </span>
         
         <span class="dot"></span>
@@ -343,7 +346,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/openinternet/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">13,020</span>
+          <span class="post-meta-views-num pv-num">13,031</span>
         </span>
         
         <span class="dot"></span>
@@ -393,7 +396,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/openclaw/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">276</span>
+          <span class="post-meta-views-num pv-num">280</span>
         </span>
         
         <span class="dot"></span>
@@ -445,7 +448,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/kimiclaw/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">591</span>
+          <span class="post-meta-views-num pv-num">596</span>
         </span>
         
         <span class="dot"></span>
@@ -495,7 +498,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/Vpn-OpenInternet/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">4,681</span>
+          <span class="post-meta-views-num pv-num">4,686</span>
         </span>
         
         <span class="dot"></span>
@@ -545,7 +548,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/Gemini-pro/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">435</span>
+          <span class="post-meta-views-num pv-num">450</span>
         </span>
         
         <span class="dot"></span>
@@ -595,7 +598,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/AI-PPT/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">335</span>
+          <span class="post-meta-views-num pv-num">338</span>
         </span>
         
         <span class="dot"></span>
@@ -2910,7 +2913,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 

@@ -127,10 +127,13 @@ var _hmt = _hmt || [];
     setDarkmode();
   </script>
   <script>
-    function loadScript(url, cb) {
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
       var script = document.createElement('script');
       script.src = url;
       if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
       script.async = true;
       document.body.appendChild(script);
     }
@@ -289,7 +292,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/Android-open-internet/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">6,831</span>
+          <span class="post-meta-views-num pv-num">6,852</span>
         </span>
         
         <span class="dot"></span>
@@ -339,7 +342,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/choose/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">7,472</span>
+          <span class="post-meta-views-num pv-num">7,481</span>
         </span>
         
         <span class="dot"></span>
@@ -389,7 +392,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/Open-Internet/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">10,694</span>
+          <span class="post-meta-views-num pv-num">10,710</span>
         </span>
         
         <span class="dot"></span>
@@ -439,7 +442,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/choose2/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">6,584</span>
+          <span class="post-meta-views-num pv-num">6,640</span>
         </span>
         
         <span class="dot"></span>
@@ -489,7 +492,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/科学上网之VPN篇/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">33,160</span>
+          <span class="post-meta-views-num pv-num">33,172</span>
         </span>
         
         <span class="dot"></span>
@@ -539,7 +542,7 @@ var _hmt = _hmt || [];
         <span class="dot"></span>
         <span class="post-meta-views" data-pv-path="/EditPlus软件的安装、激活和配置过程分享/">
           <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-          <span class="post-meta-views-num pv-num">970</span>
+          <span class="post-meta-views-num pv-num">973</span>
         </span>
         
         <span class="dot"></span>
@@ -2862,7 +2865,7 @@ var _hmt = _hmt || [];
     
     <div class="footer-meta-main footer-meta-stats">
       <span>全站总访问量</span>
-      <span class="footer-stats-num">121.1 万+</span>
+      <span class="footer-stats-num">121.7 万+</span>
     </div>
     
 
