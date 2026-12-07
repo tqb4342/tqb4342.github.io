@@ -616,22 +616,30 @@ var _hmt = _hmt || [];
       fb.style.display = 'none';
       fb.removeAttribute('data-shown');
     };
+    // Twikoo 后端不可用时会在 #tcomment 里渲染 .tk-error 报错块（"请求被跨域策略拦截 / Failed to fetch"）
+    // 注意：报错时评论表单 .tk-submit 照样已经渲染出来了，所以不能只看表单在不在
+    var _tcommentFailed = function () {
+      var box = document.getElementById('tcomment');
+      return !!(box && box.querySelector('.tk-error'));
+    };
     var _tcommentReady = function () {
       var box = document.getElementById('tcomment');
-      return !!(box && box.querySelector('.tk-submit, .tk-comments, .tk-comment'));
+      return !!(box && box.querySelector('.tk-submit, .tk-comments, .tk-comment')) && !_tcommentFailed();
+    };
+    var _judgeTcomment = function () {
+      if (_tcommentFailed()) _showTcommentFallback();
+      else if (_tcommentReady()) _clearTcommentFallback();
     };
     // 兜底：9 秒后仍没渲染出评论框就判定后端不可用（init 的 Promise 兜不住 CDN 半死的情况）
     setTimeout(function () {
       if (_tcommentReady()) _clearTcommentFallback();
       else _showTcommentFallback();
     }, 9000);
-    // 慢加载场景：评论框迟到出现时撤销降级块
+    // 实时判定：报错块一出现立刻降级；评论框迟到出现则撤销降级块
     if (window.MutationObserver) {
       var _box = document.getElementById('tcomment');
       if (_box) {
-        new MutationObserver(function () {
-          if (_tcommentReady()) _clearTcommentFallback();
-        }).observe(_box, { childList: true, subtree: true });
+        new MutationObserver(_judgeTcomment).observe(_box, { childList: true, subtree: true });
       }
     }
 
