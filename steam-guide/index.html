@@ -410,15 +410,14 @@ var _hmt = _hmt || [];
     </span>
     
     <span class="meta-sep"></span>
-    <!-- 阅读量：twikoo 客户端 init 时自动找 #twikoo_visitors 填数并计数（localhost 不计数）；path 用 location.pathname 与库内 /slug/ 形态一致 -->
+    
+    
     <span class="meta-item meta-views">
       <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-      
       <span class="leancloud_visitors" data-flag-title="Steam 打不开怎么办（2026）：社区市场修复与跨区买游戏">
         <em class="meta-views-label">阅读量</em>
-        <i id="twikoo_visitors" class="leancloud-visitors-count">--</i>
+        <i class="leancloud-visitors-count">1,056</i>
       </span>
-      
     </span>
   </div>
 
@@ -671,13 +670,82 @@ var _hmt = _hmt || [];
   
 
   <script>
-    // 与 valine.ejs 同架构：不能用 window.onload（hexo-offline-popup 的
-    // sw-register 会闷死初始化），一律 loadScript 回调。
-    // 阅读量：twikoo.init() 会自动调 COUNTER_GET（自增 + 查询），并把结果填进
-    // #twikoo_visitors 元素（post.ejs 已挂 id）；localhost 下自动不计数。
-    // 不要在这里再手动发 COUNTER_GET——会双计数。
+    // 架构（2026-12-08 Netlify credits 优化，源码级拆解 twikoo.min.js@2.0.17 后设计）：
+    // 1) 点进页面立刻 +1 阅读：直接向 envId 发 1 次 COUNTER_GET（url 用 decodeURIComponent 的
+    //    path，计数落 counter 原文行，收敛行分裂；localhost 不计数）。post.ejs 已不放
+    //    #twikoo_visitors —— twikoo 客户端 Ui() 检测不到该元素就不发计数请求，天然防双计数。
+    // 2) 顶部阅读量数字：post.ejs 用部署快照（source/_data/page-views.yml）服务端直出，零后端调用。
+    // 3) 评论区懒加载：滚进视口（提前 400px）+ 页面出现过真人信号（指针/键盘/滚轮/触摸任一）
+    //    才 loadScript + twikoo.init → 只发 GET_CONFIG + COMMENT_GET 两连调用。
+    //    不滚到评论区的访客与不交互的爬虫都不触发（每页调用量 3 → 1）。
+    // 4) GET_CONFIG 前端缓存 24h（monkey-patch fetch，命中 localStorage 直接回放响应），
+    //    回访页面再省 1 次。协议已对齐 min.js：POST envId，body 为
+    //    JSON.stringify({accessToken,...,event,...,envId})。
 
-    // 降级：把 Twikoo 的原始报错换成友好提示，并隐藏失败的评论区与 "--" 阅读量
+    var _env = 'https://tqb-twikoo.netlify.app/.netlify/functions/twikoo';
+
+    // ---------- 1) 点进即计数（fire-and-forget，失败静默） ----------
+    (function () {
+      var _local = ['localhost', '127.0.0.1', '0.0.0.0', '::1'];
+      if (_local.indexOf(window.location.hostname) !== -1) return; // 本地预览不计数
+      if (!window.fetch) return;
+      var _tk = null;
+      try { _tk = localStorage.getItem('twikoo-access-token'); } catch (e) {}
+      try {
+        fetch(_env, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            accessToken: _tk,
+            event: 'COUNTER_GET',
+            envId: _env,
+            url: decodeURIComponent(window.location.pathname),
+            href: window.location.href,
+            title: document.title
+          })
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+
+    // ---------- 2) GET_CONFIG 本地缓存 24h（省 1/3 调用） ----------
+    (function () {
+      if (!window.fetch) return;
+      var _orig = window.fetch.bind(window);
+      var _KEY = 'twikoo-config-cache-v1', _TTL = 86400e3;
+      window.fetch = function (input, init) {
+        try {
+          var _url = typeof input === 'string' ? input : (input && input.url) || '';
+          var _body = init && typeof init.body === 'string' ? init.body : '';
+          var _isPost = init && init.method && String(init.method).toUpperCase() === 'POST';
+          if (_isPost && _url === _env && _body.indexOf('"event":"GET_CONFIG"') > -1) {
+            var cached = null;
+            try { cached = JSON.parse(localStorage.getItem(_KEY) || 'null'); } catch (e) {}
+            if (cached && cached.v && (Date.now() - cached.t) < _TTL) {
+              // 命中：回放缓存的完整响应 JSON（{code:0,data:...}），与真实后端响应同构
+              return Promise.resolve(new Response(JSON.stringify(cached.v), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+              }));
+            }
+            return _orig(input, init).then(function (res) {
+              try {
+                res.clone().text().then(function (txt) {
+                  var j;
+                  try { j = JSON.parse(txt); } catch (e) { return; }
+                  if (j && j.code === 0) {
+                    try { localStorage.setItem(_KEY, JSON.stringify({ t: Date.now(), v: j })); } catch (e) {}
+                  }
+                }).catch(function () {});
+              } catch (e) {}
+              return res;
+            });
+          }
+        } catch (e) {}
+        return _orig(input, init);
+      };
+    })();
+
+    // ---------- 3) 降级提示（后端不可用时替代原始报错；只在 init 发起后才武装，懒加载期不误报） ----------
     var _showTcommentFallback = function () {
       var fb = document.getElementById('tcomment-fallback');
       if (!fb || fb.getAttribute('data-shown') === '1') return;
@@ -685,15 +753,8 @@ var _hmt = _hmt || [];
       fb.style.display = 'block';
       var box = document.getElementById('tcomment');
       if (box) box.style.display = 'none';
-      // 阅读量取不到时是 "--"，留着像坏掉，一并隐藏（连同前面的分隔点）
-      var vs = document.querySelectorAll('.meta-views');
-      for (var i = 0; i < vs.length; i++) {
-        vs[i].style.display = 'none';
-        var sep = vs[i].previousElementSibling;
-        if (sep && sep.classList && sep.classList.contains('meta-sep')) sep.style.display = 'none';
-      }
+      // 阅读量是快照直出的静态数字，后端挂了也照样正确，不再隐藏
     };
-    // 评论其实加载成功了就撤掉降级块（应对「慢但没坏」的情况）
     var _clearTcommentFallback = function () {
       var fb = document.getElementById('tcomment-fallback');
       if (!fb) return;
@@ -714,48 +775,82 @@ var _hmt = _hmt || [];
       if (_tcommentFailed()) _showTcommentFallback();
       else if (_tcommentReady()) _clearTcommentFallback();
     };
-    // 兜底：9 秒后仍没渲染出评论框就判定后端不可用（init 的 Promise 兜不住 CDN 半死的情况）
-    setTimeout(function () {
-      if (_tcommentReady()) _clearTcommentFallback();
-      else _showTcommentFallback();
-    }, 9000);
-    // 实时判定：报错块一出现立刻降级；评论框迟到出现则撤销降级块
-    if (window.MutationObserver) {
-      var _box = document.getElementById('tcomment');
-      if (_box) {
-        new MutationObserver(_judgeTcomment).observe(_box, { childList: true, subtree: true });
+    var _armWatchers = function () {
+      // 兜底：init 发起 9 秒后仍没渲染出评论框就判定后端不可用（init 的 Promise 兜不住 CDN 半死的情况）
+      setTimeout(function () {
+        if (_tcommentReady()) _clearTcommentFallback();
+        else _showTcommentFallback();
+      }, 9000);
+      // 实时判定：报错块一出现立刻降级；评论框迟到出现则撤销降级块
+      if (window.MutationObserver) {
+        var _box = document.getElementById('tcomment');
+        if (_box) {
+          new MutationObserver(_judgeTcomment).observe(_box, { childList: true, subtree: true });
+        }
       }
+    };
+
+    // ---------- 4) 评论区懒加载：真人信号 + 滚进视口，二者齐备才 init ----------
+    var _started = false;
+    var _startInit = function () {
+      if (_started) return;
+      _started = true;
+      _armWatchers();
+      // 与 valine.ejs 同架构：不能用 window.onload（hexo-offline-popup 的
+      // sw-register 会闷死初始化），一律 loadScript 回调。
+      // path 原样传 location.pathname：评论线程 key 必须与历史数据（编码形态）一致，不能解码！
+      // 计数已前置单独处理，init 检测不到 #twikoo_visitors 不会再发 COUNTER_GET。
+      loadScript("https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js", function () {
+        try {
+          var _p = twikoo.init({
+            envId: _env,
+            el: '#tcomment',
+            path: window.location.pathname,
+            lang: 'zh-CN'
+          });
+          if (_p && typeof _p.catch === 'function') _p.catch(_showTcommentFallback);
+        } catch (e) {
+          _showTcommentFallback();
+        }
+      }, _showTcommentFallback);
+    };
+
+    // 真人信号：指针/键盘/滚轮/触摸任一出现（真人阅读必然发生；纯爬虫一般没有）
+    var _human = false;
+    var _sigEvents = ['pointermove', 'mousemove', 'keydown', 'wheel', 'touchstart'];
+    var _markHuman = function () {
+      _human = true;
+      for (var i = 0; i < _sigEvents.length; i++) {
+        document.removeEventListener(_sigEvents[i], _markHuman, true);
+      }
+      _tryStart();
+    };
+    for (var i = 0; i < _sigEvents.length; i++) {
+      document.addEventListener(_sigEvents[i], _markHuman, { capture: true, passive: true });
     }
 
-    loadScript("https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js", function () {
-      try {
-        var _p = twikoo.init({
-          envId: 'https://tqb-twikoo.netlify.app/.netlify/functions/twikoo',
-          el: '#tcomment',
-          // path 原样传 location.pathname，与 counter 库中 /slug/ 形态一致
-          path: window.location.pathname,
-          lang: 'zh-CN'
-        });
-        if (_p && typeof _p.catch === 'function') _p.catch(_showTcommentFallback);
-      } catch (e) {
-        _showTcommentFallback();
-      }
-      // 阅读量数字千分位格式化（33241 → 33,241）
-      // 必须带 f !== t 守卫：<1000 的数字格式化后不变，无守卫会在
-      // MutationObserver 里「赋值→触发→再赋值」无限循环冻死页面
-      var _vEl = document.getElementById('twikoo_visitors');
-      if (_vEl) {
-        var _fmt = function () {
-          var t = (_vEl.textContent || '').trim();
-          if (/^\d+$/.test(t)) {
-            var f = Number(t).toLocaleString('en-US');
-            if (f !== t) _vEl.textContent = f;
+    // 视口条件：评论区进入视口（提前 400px 触发，读到接近底部就加载）
+    var _inView = false;
+    var _tryStart = function () {
+      if (_human && _inView) _startInit();
+    };
+    var _tEl = document.getElementById('tcomment');
+    if (window.IntersectionObserver && _tEl) {
+      var _io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            _inView = true;
+            _io.disconnect();
+            _tryStart();
+            break;
           }
-        };
-        _fmt();
-        new MutationObserver(_fmt).observe(_vEl, { childList: true });
-      }
-    }, _showTcommentFallback);
+        }
+      }, { rootMargin: '400px 0px 400px 0px' });
+      _io.observe(_tEl);
+    } else {
+      // 老浏览器无 IO：退化为「有真人信号即加载」
+      _inView = true;
+    }
   </script>
 
 
