@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="content-language" content="zh-CN">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color" content="#fff" id="theme-color">
+  
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索",
+  "author": {
+    "@type": "Person",
+    "name": "IT码农",
+    "url": "https://tanqingbo.cn/about/"
+  },
+  "datePublished": "2026-12-21T03:10:00.000Z",
+  "dateModified": "2026-12-21T03:45:00.000Z",
+  "publisher": {
+    "@type": "Organization",
+    "name": "科学上网教程 | VPN推荐与Clash配置指南",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tanqingbo.cn/img/logo.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tanqingbo.cn/telegram-built-in-search/"
+  },
+  "image": "https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/telegram-built-in-search-banner.webp",
+  "description": "Telegram 自带搜索到底能搜什么？分三层：你自己的聊天记录、公开频道群组机器人、公开频道发过的帖子（Posts 标签，目前仅 Premium；#标签搜索免费）。附分类标签、按日期筛旧消息、相似频道，以及中文难搜的真实原因和网上流传的假语法。",
+  "keywords": "telegram自带搜索,telegram搜索,telegram全局搜索,telegram搜索技巧,telegram posts搜索,telegram公开帖子搜索,telegram搜索中文,telegram搜索语法,telegram搜不到,telegram频道搜索,telegram搜索怎么用,telegram高级搜索,telegram按日期搜索,telegram标签搜索,telegram搜索筛选,telegram官方搜索,telegram搜索机器人区别,telegram premium搜索,telegram搜索群组,telegram内置搜索,telegram搜索功能,telegram搜消息,telegram搜索怎么按时间,telegram hashtag搜索,telegram标签搜索公开频道,telegram相似频道,telegram similar channels,telegram推荐频道,telegram频道推荐,telegram搜索历史消息,telegram聊天记录搜索,telegram搜文件,telegram搜链接,telegram搜语音"
+}
+  </script>
+  
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tanqingbo.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "海外热门",
+      "item": "https://tanqingbo.cn/categories/海外热门/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索"
+    }
+  ]
+}
+  </script>
+  
+  
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Telegram 自带搜索能搜到什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三层。第一层是你自己的聊天记录、媒体、链接、文件、语音，这是最常用也最好用的部分。第二层是公开的频道、群组、机器人、用户，靠名称和 @用户名 匹配。第三层是公开频道发过的帖子，两条路：Posts 标签（2025 年 7 月 31 日上线，仅 Premium）和 #标签搜索（2024 年 5 月 31 日上线，免费）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 Telegram 搜中文群组和频道这么难？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "官方从没公开过搜索的排序和分词规则，所以没有权威答案。普遍观察是：自带搜索对名称和 @用户名 的匹配最准，中文长词命中率明显低于英文短词；同名频道多、简介写得乱、频道刚建或改名，都会影响能不能被搜到。搜中文资源，第三方搜索机器人的索引池比自带搜索大得多。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posts 标签是什么？免费用户能用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Posts 是搜索界面里的一个标签，2025 年 7 月 31 日随官方更新上线，用来搜公开频道发布过的帖子——不用先加入频道，也不用知道频道名。官方公告写的是「初期仅对 Telegram Premium 用户开放」，免费账号点进去看到的是 Premium 推广。据 OnlyTG 实测，Premium 每天有 10 次免费额度，重复搜同一个词不扣额度，超出后每次 10 Stars。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "查不到官方依据。Telegram 官方博客和 FAQ 都没有公布过任何搜索语法文档，这些写法主要在第三方教程站之间互相转载。引号那条目前只有个别站点提到用单引号。真正确定有效的只有两类：搜索界面的分类标签，和聊天内搜索的日历筛选。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么按日期找旧消息？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在具体对话里点搜索，输入关键词后点左下角的日历图标选日期，只看那天的消息。另一种是直接在搜索框里输日期：输 2021 筛出 2021 年，输 01.2021 或 Jan 2021 筛出 2021 年 1 月，输 01.13.2021 筛出具体某天。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "搜索界面的分类标签有哪些？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "分两组。聊天内搜索的筛选标签是 Chats、Media、Links、Files、Music、Voice，这是很早就有的老功能。顶部全局搜索的标签是 2024 年之后陆续加的：Channels 标签（2024 年 4 月）、Posts 标签（2025 年 7 月），2025 年 1 月 1 日还加了按私聊、群组、频道筛选的过滤器。具体显示哪几个跟客户端版本和账号状态有关。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自带搜索和搜索机器人该用哪个？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "看你知道什么。知道准确名字或 @用户名，用自带搜索最快最准；只知道中文主题词、要找资源文件，用搜索机器人，它们的索引池更大、还能按群组频道视频文件筛选；想找某个公开频道里发过的具体内容，用 Posts。三个不是替代关系，是不同场景。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "免费用户怎么搜公开频道的帖子？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用 #标签搜索。2024 年 5 月 31 日官方更新里加了 Hashtag Search，标签搜索结果会带出公开频道的内容，官方原话是「帮你发现新创作者、浏览热门话题」。这条是免费的，不用 Premium。局限是只能搜带标签的帖子，频道主没打标签的内容搜不到。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "相似频道和推荐频道怎么用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两个都是官方给的「不用搜关键词」的发现方式。相似频道（Similar Channels，2023 年 11 月 30 日上线）在你加入一个频道后显示一份相似公开频道列表，也能在频道资料页找到，按订阅者重合度自动挑选。推荐频道（2024 年 4 月 25 日上线）在搜索界面的 Channels 标签里，只根据你已订阅频道的主题推。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用自带搜索安全吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "搜公开内容本身没问题，但要注意 2024 年 9 月 Durov 公开说过：搜索功能被部分人滥用来卖违禁品，官方用 AI 加强了审核，已识别的违规内容无法访问；同时更新了条款，违规者的 IP 地址和手机号可能应合法要求提供给执法机构。正常搜索不受影响，别去搜、别去传播违禁内容。"
+      }
+    }
+  ]
+}
+  </script>
+  
+  <link rel="icon" href="/img/logo.webp">
+  
+  <title>Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索</title>
+  
+  <meta name="description" content="Telegram 自带搜索到底能搜什么？分三层：你自己的聊天记录、公开频道群组机器人、公开频道发过的帖子（Posts 标签，目前仅 Premium；#标签搜索免费）。附分类标签、按日期筛旧消息、相似频道，以及中文难搜的真实原因和网上流传的假语法。">
+  <meta name="keywords" content="telegram自带搜索,telegram搜索,telegram全局搜索,telegram搜索技巧,telegram posts搜索,telegram公开帖子搜索,telegram搜索中文,telegram搜索语法,telegram搜不到,telegram频道搜索,telegram搜索怎么用,telegram高级搜索,telegram按日期搜索,telegram标签搜索,telegram搜索筛选,telegram官方搜索,telegram搜索机器人区别,telegram premium搜索,telegram搜索群组,telegram内置搜索,telegram搜索功能,telegram搜消息,telegram搜索怎么按时间,telegram hashtag搜索,telegram标签搜索公开频道,telegram相似频道,telegram similar channels,telegram推荐频道,telegram频道推荐,telegram搜索历史消息,telegram聊天记录搜索,telegram搜文件,telegram搜链接,telegram搜语音">
+  
+  
+  <meta property="og:site_name" content="科学上网教程 | VPN推荐与Clash配置指南">
+  <meta property="og:title" content="Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索 - 科学上网教程 | VPN推荐与Clash配置指南">
+  <meta property="og:url" content="https://tanqingbo.cn/telegram-built-in-search/">
+  
+  <meta property="og:image" content="https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/telegram-built-in-search-banner.webp">
+  
+  
+  <meta property="og:description" content="Telegram 自带搜索到底能搜什么？分三层：你自己的聊天记录、公开频道群组机器人、公开频道发过的帖子（Posts 标签，目前仅 Premium；#标签搜索免费）。附分类标签、按日期筛旧消息、相似频道，以及中文难搜的真实原因和网上流传的假语法。">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:article:published_time" content="2026-12-21T03:10:00.000Z">
+  <meta property="og:article:modified_time" content="2026-12-21T03:45:00.000Z">
+  <meta property="og:article:author" content="IT 码 农">
+  
+  
+  <meta property="og:article:tag" content="Telegram">
+  
+  <meta property="og:article:tag" content="电报">
+  
+  <meta property="og:article:tag" content="即时通讯">
+  
+  <meta property="og:article:tag" content="自带搜索">
+  
+  <meta property="og:article:tag" content="全局搜索">
+  
+  <meta property="og:article:tag" content="Posts">
+  
+  <meta property="og:article:tag" content="搜索技巧">
+  
+  
+  
+  
+  
+ <meta name="yandex-verification" content="6b899e6f05914428" />
+ <meta name="google-site-verification" content="sfaQlTLbbenQPcUf-zFTHUemToTlzTDNlPCfnDEqRVU" />
+ <link rel="canonical" href="https://tanqingbo.cn/telegram-built-in-search/" />
+
+<!-- 百度自动推送 -->
+<script>
+(function(){
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+    }
+    else {
+        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+<!-- 360自动推送 -->
+<script>
+(function(){
+var src = "https://jspassport.ssl.qhimg.com/11.0.1.js?d182b3f28525f2db83acfaaf6e696dba";
+document.write('<script src="' + src + '" id="sozz"><\/script>');
+})();
+</script>
+
+ <!-- 谷歌广告 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2917586537958464"
+     crossorigin="anonymous"></script>
+
+ <!-- 新百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?b155bf6262460f92ed2a15f7df7a9bdd";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+
+
+ <!--
+<link rel="preconnect" href="https://tanqingbo.cn/" crossorigin>
+ --> 
+  <script>
+    // control reverse button
+    var reverseDarkList = {
+      dark: 'light',
+      light: 'dark'
+    };
+    var themeColor = {
+      dark: '#1c1c1e',
+      light: '#fff'
+    }
+    // get the data of css prefers-color-scheme
+    var getCssMediaQuery = function() {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    // reverse current darkmode setting function
+    var reverseDarkModeSetting = function() {
+      var setting = localStorage.getItem('user-color-scheme');
+      if(reverseDarkList[setting]) {
+        setting = reverseDarkList[setting];
+      } else if(setting === null) {
+        setting = reverseDarkList[getCssMediaQuery()];
+      } else {
+        return;
+      }
+      localStorage.setItem('user-color-scheme', setting);
+      return setting;
+    };
+    // apply current darkmode setting
+    var setDarkmode = function(mode) {
+      var setting = mode || localStorage.getItem('user-color-scheme');
+      if(setting === getCssMediaQuery()) {
+        document.documentElement.removeAttribute('data-user-color-scheme');
+        localStorage.removeItem('user-color-scheme');
+        document.getElementById('theme-color').content = themeColor[setting];
+      } else if(reverseDarkList[setting]) {
+        document.documentElement.setAttribute('data-user-color-scheme', setting);
+        document.getElementById('theme-color').content = themeColor[setting];
+      } else {
+        document.documentElement.removeAttribute('data-user-color-scheme');
+        localStorage.removeItem('user-color-scheme');
+        document.getElementById('theme-color').content = themeColor[getCssMediaQuery()];
+      }
+    };
+    setDarkmode();
+  </script>
+  <script>
+    // 第三个参数 errCb 为可选（2026-12-07 新增）：脚本加载失败时回调，用于评论后端不可用时的降级提示。
+    // 只传两个参数的既有调用（GA / lazyload / fslightbox / valine）行为不变。
+    function loadScript(url, cb, errCb) {
+      var script = document.createElement('script');
+      script.src = url;
+      if (cb) script.onload = cb;
+      if (errCb) script.onerror = errCb;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  </script>
+  
+  <link rel="preload" href="//at.alicdn.com/t/font_1946621_f7g5jnuftcf.css" as="style" >
+  <link rel="preload" href="//at.alicdn.com/t/font_1952792_89b4ac4k4up.css" as="style" >
+  
+  <link rel="preload" href="/js/lib/fslightbox.min.js" as="script">
+  
+  
+  <link rel="preload" href="/js/lib/lozad.min.js" as="script">
+  
+  
+  
+  
+  
+  
+  <link rel="prefetch" href="https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js" as="script">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+  
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1946621_f7g5jnuftcf.css">
+
+  
+  
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1952792_89b4ac4k4up.css">
+
+  
+  
+  
+<meta name="generator" content="Hexo 5.1.1">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="科学上网教程 | VPN推荐与Clash配置指南" type="application/atom+xml">
+</head>
+
+
+<body>
+  <div class="wrapper">
+    
+    <nav class="navbar">
+  <div class="navbar-logo">
+    <span class="navbar-logo-main">
+      
+      <img class="navbar-logo-img" src="/img/logo.webp" alt="tanqingbo.cn IT码农的技术博客 logo">
+      
+      <span class="navbar-logo-dsc">科&nbsp;学&nbsp;上&nbsp;网</span>
+    </span>
+  </div>
+  <div class="navbar-menu">
+    
+    <a href="/" class="navbar-menu-item">
+    
+    首页
+    
+    </a>
+    
+    <a href="/science-internet-guide/" class="navbar-menu-item">
+    
+    科学上网
+    
+    </a>
+    
+    <a href="/ai-tools-guide/" class="navbar-menu-item">
+    
+    AI 工具
+    
+    </a>
+    
+    <a href="/telegram-guide/" class="navbar-menu-item">
+    
+    Telegram
+    
+    </a>
+    
+    <a href="/clash-guide/" class="navbar-menu-item">
+    
+    Clash教程
+    
+    </a>
+    
+    <a href="/archived" class="navbar-menu-item">
+    
+    归档
+    
+    </a>
+    
+    <a href="/about" class="navbar-menu-item">
+    
+    关于
+    
+    </a>
+    
+    <a href="/links" class="navbar-menu-item">
+    
+    友链
+    
+    </a>
+    
+    <a class="navbar-menu-item darknavbar" id="dark"><i class="iconfont icon-weather"></i></a>
+    <a class="navbar-menu-item searchnavbar" id="search"><i class="iconfont icon-search" style="font-size: 1.2rem; font-weight: 400;"></i></a>
+  </div>
+</nav>
+    
+    <div id="local-search" style="display: none;">
+      <input class="navbar-menu-item" id="search-input" placeholder="请输入搜索内容...">
+      <div id="search-content"></div>
+    </div>
+    
+    <div class="section-wrap">
+      <div class="container">
+        <div class="columns">
+          <main class="main-column">
+<div class="image-wrapper">
+  <img src="https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/telegram-built-in-search-banner.webp" data-src="https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/telegram-built-in-search-banner.webp"
+    alt="Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索"
+    srcset="data:image/svg+xml,%3Csvg%20xmlns=&#39;http://www.w3.org/2000/svg&#39;%20viewBox=&#39;0%200%20300%20300&#39;%3E%3C/svg%3E"
+    class="image lozad">
+</div>
+
+<article class="card card-content">
+  
+  <header>
+    <h1 class="post-title">
+      Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索
+    </h1>
+  </header>
+  <div class="post-meta post-show-meta">
+    <span class="meta-item">
+      <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+      <time datetime="2026-12-21T03:10:00.000Z">2026-12-21</time>
+    </span>
+    
+    <span class="meta-sep"></span>
+    
+    <a href="/categories/海外热门/" class="post-meta-link">海外热门</a>
+    
+    
+    
+    <span class="meta-sep"></span>
+    <span class="meta-item">
+      <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+      4.9k 字
+    </span>
+    
+    <span class="meta-sep"></span>
+    
+    
+    <span class="meta-item meta-views">
+      <svg class="meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="leancloud_visitors" data-flag-title="Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索">
+        <em class="meta-views-label">阅读量</em>
+        <i class="leancloud-visitors-count">--</i>
+      </span>
+    </span>
+  </div>
+
+  
+  <div class="post-meta post-show-meta post-tags-row">
+    <span class="meta-item">
+      <i class="iconfont icon-biaoqian"></i>
+      
+      <a href="/tags/Telegram/" class="tag-pill">Telegram</a>
+      
+      <a href="/tags/电报/" class="tag-pill">电报</a>
+      
+      <a href="/tags/即时通讯/" class="tag-pill">即时通讯</a>
+      
+      <a href="/tags/自带搜索/" class="tag-pill">自带搜索</a>
+      
+      <a href="/tags/全局搜索/" class="tag-pill">全局搜索</a>
+      
+      <a href="/tags/Posts/" class="tag-pill">Posts</a>
+      
+      <a href="/tags/搜索技巧/" class="tag-pill">搜索技巧</a>
+      
+    </span>
+  </div>
+  
+  
+
+
+		
+  </header>
+  
+
+  
+  <div id="section" class="post-content">
+
+    <blockquote>
+<p>这篇讲 Telegram 官方自带的搜索到底能搜什么、怎么用，包括免费用户也能用的 #标签搜索和相似频道。找中文资源看<a href="https://tanqingbo.cn/telegram-search/">电报怎么搜索资源</a>；找英文内容看<a href="https://tanqingbo.cn/telegram-english-search-bots/">Telegram英文搜索机器人</a>；十个机器人的完整排名看 <a href="https://tanqingbo.cn/Telegram/">Telegram 搜索机器人 Top10</a>。还没装 Telegram 的先看<a href="https://tanqingbo.cn/telegram-register-guide/">电报下载注册教程</a>；不想自己注册、或者要几个号备用的，可以在 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://cn.goingbus.com/?s=wX0haoloon">环球巴士</a> 买现成的 Telegram 账号，39.88 元一个（价格以页面为准）。</p>
+</blockquote>
+<h2 id="30-秒速答"><a href="#30-秒速答" class="headerlink" title="30 秒速答"></a>30 秒速答</h2><ul>
+<li><strong>自带搜索搜三层</strong>：你自己的聊天记录、公开的频道群组机器人、公开频道发过的帖子</li>
+<li><strong>最靠谱的是第一层</strong>：翻自己聊天记录里的图片、文件、链接、语音，比什么都快</li>
+<li><strong>搜公开频道帖子有两条路</strong>：Posts 标签要 Premium，#标签搜索免费</li>
+<li><strong>不搜关键词也能发现频道</strong>：相似频道和 Channels 标签里的推荐频道，都是官方按订阅重合度推的</li>
+<li><strong>中文难搜是真的，但没人知道确切原因</strong>：官方从没公开过排序和分词规则，网上说法都是推测</li>
+<li><strong>网上流传的搜索语法没有官方依据</strong>：<code>from:</code>、减号排除、双引号精确匹配都查不到出处</li>
+<li><strong>确定有效的只有两样</strong>：搜索界面的分类标签、聊天内搜索的日历筛选</li>
+<li><strong>要翻墙</strong>：Telegram 在国内全程被墙，还没配网络的先看<a href="https://tanqingbo.cn/clash-guide/">Clash 完全教程</a></li>
+</ul>
+<h2 id="自带搜索搜的是三层东西"><a href="#自带搜索搜的是三层东西" class="headerlink" title="自带搜索搜的是三层东西"></a>自带搜索搜的是三层东西</h2><p>很多人对自带搜索的印象是「搜不到东西」，其实是一开始就用错了地方。它搜的是三批完全不同的内容：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>搜什么</th>
+<th>匹配方式</th>
+<th>谁能用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自己的聊天</td>
+<td>你所有对话里的消息、图片、文件、链接、语音</td>
+<td>全文匹配</td>
+<td>所有人</td>
+</tr>
+<tr>
+<td>公开对象</td>
+<td>公开频道、公开群组、机器人、用户</td>
+<td>名称和 @用户名</td>
+<td>所有人</td>
+</tr>
+<tr>
+<td>公开帖子</td>
+<td>公开频道发过的帖子</td>
+<td>关键词（Posts）或 #标签</td>
+<td>Posts 要 Premium，#标签免费</td>
+</tr>
+</tbody></table>
+<p>第一层是自带搜索真正的强项，也是最被低估的一块。你在几十个群和频道里翻一条三个月前的文件、找别人发过的某个链接、定位一段语音，用它比什么机器人都快——因为它搜的是你自己的全部聊天记录，机器人搜的是别人的索引。</p>
+<p>第二层是「找得到名字就能找到」。这里的关键是<strong>公开</strong>两个字：只有公开频道和公开群组会出现在结果里，私密群组、私密频道必须有邀请链接，搜是搜不到的。而且匹配的是名称和用户名，不是简介里的主题词——一个叫 @devs_shanghai_2024 的群，你搜「上海开发者」不一定出得来。</p>
+<p>第三层有两条不同的入口，一条要钱一条免费，下面单独说。</p>
+<h2 id="搜索界面的分类标签"><a href="#搜索界面的分类标签" class="headerlink" title="搜索界面的分类标签"></a>搜索界面的分类标签</h2><p>在顶部搜索框输入关键词后，结果上方会有一排分类标签，切一下就能只看某一类。分成两组：</p>
+<p><strong>聊天内搜索的标签</strong>（进到某个对话里点搜索）：Chats、Media、Links、Files、Music、Voice。这六个是很早就有的老功能，一直用到现在，也是最实用的一组：</p>
+<ul>
+<li><strong>Chats</strong>——纯文本消息，可以按联系人筛</li>
+<li><strong>Media</strong>——图片和视频</li>
+<li><strong>Links</strong>——带网址的消息，找别人发过的链接最快</li>
+<li><strong>Files</strong>——所有附件，PDF、压缩包、安装包都归这里</li>
+<li><strong>Music</strong>——音频文件</li>
+<li><strong>Voice</strong>——语音消息</li>
+</ul>
+<p>实际用法是关键词加类型一起用。比如想找群友发过的某个 PDF，就进 Files 那个标签搜文件名里的一个词；想找回一条语音，进 Voice 按时间翻。这比在群里往上划几千条快得多。</p>
+<p><strong>全局搜索的标签</strong>（在聊天列表顶部搜）：这组是 2024 年之后陆续加的，不是老功能。</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>上线时间</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Channels</td>
+<td>2024 年 4 月 25 日</td>
+<td>显示你关注的频道，外加一份推荐频道</td>
+</tr>
+<tr>
+<td>Posts</td>
+<td>2025 年 7 月 31 日</td>
+<td>搜公开频道发过的帖子，仅 Premium</td>
+</tr>
+<tr>
+<td>私聊 / 群组 / 频道 筛选</td>
+<td>2025 年 1 月 1 日</td>
+<td>把搜索结果按对话类型收窄</td>
+</tr>
+</tbody></table>
+<p>2025 年 1 月 1 日那次更新还给搜索界面加了「最近下载」「分享的媒体」「热门频道」「Mini Apps」几个入口，点一下就能看，不用先输关键词。具体显示哪几个标签跟客户端版本和账号状态有关，不是每个账号看到的都一样。</p>
+<p><img src="https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/tg-app-top-tabs.webp" alt="Telegram 聊天列表顶部的分类标签，频道和群组挤在同一个列表里" srcset="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20300%20300'%3E%3C/svg%3E" data-src="https://tqb4342.oss-cn-guangzhou.aliyuncs.com/img/tg-app-top-tabs.webp" class="lozad post-image"></p>
+<h2 id="按日期找旧消息"><a href="#按日期找旧消息" class="headerlink" title="按日期找旧消息"></a>按日期找旧消息</h2><p>两种办法，方向不一样。</p>
+<p><strong>办法一：日历筛选。</strong> 进到具体对话里点搜索，输入关键词，搜索框左下角会出现一个日历图标，点它选日期，就只显示那天的消息。这是聊天内搜索最确定的用法。</p>
+<p><strong>办法二：直接输日期。</strong> 在搜索框里按下面三种格式输入，Telegram 会当成时间条件：</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>筛出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2021</code></td>
+<td>2021 年全年</td>
+</tr>
+<tr>
+<td><code>01.2021</code> 或 <code>Jan 2021</code></td>
+<td>2021 年 1 月</td>
+</tr>
+<tr>
+<td><code>01.13.2021</code></td>
+<td>2021 年 1 月 13 日</td>
+</tr>
+</tbody></table>
+<p>这个功能用来定位「去年年底那个文件」这类场景特别顺手，比翻月份快。</p>
+<h2 id="Posts-标签：搜公开频道的帖子"><a href="#Posts-标签：搜公开频道的帖子" class="headerlink" title="Posts 标签：搜公开频道的帖子"></a>Posts 标签：搜公开频道的帖子</h2><p>搜公开频道发过的帖子有两条路，一条要钱一条免费。</p>
+<h3 id="Posts-标签：关键词全文搜，要-Premium"><a href="#Posts-标签：关键词全文搜，要-Premium" class="headerlink" title="Posts 标签：关键词全文搜，要 Premium"></a>Posts 标签：关键词全文搜，要 Premium</h3><p>2025 年 7 月 31 日，Telegram 官方更新里加了 Public Post Search：搜索界面新增一个 <strong>Posts</strong> 标签，输入关键词就能看到公开频道里发过的相关帖子。</p>
+<p>它和第二层的区别在于：<strong>第二层搜的是「有哪些频道」，Posts 搜的是「频道里发过什么」</strong>。以前你要找一个软件名、一条新闻、一个技术问题在哪些频道里出现过，只能靠机器人或者一个个频道翻；现在直接搜词就有结果，而且不用先加入那个频道。</p>
+<p><strong>谁能用：</strong> 官方公告的原话是「初期仅对 Telegram Premium 用户开放」。免费账号点进 Posts 看到的是 Premium 推广。</p>
+<p><strong>额度：</strong> 据 OnlyTG 在功能上线后的实测，Premium 用户每天有 10 次免费额度，重复搜已经搜过的关键词不扣额度，超出后每次 10 Stars。官方没有公布过额度规则，客户端里实际显示的为准。</p>
+<p><strong>收录逻辑不透明：</strong> OnlyTG 观察到一个反直觉的现象——出现在结果里的帖子，不少订阅数和浏览量只有两位数。所以它不纯粹按频道大小排序，小频道的帖子也有机会被搜到。这对做频道的人是好消息，但对找资源的人意味着结果质量参差，得自己筛。</p>
+<p>顺带说一句，2025 年 7 月这次更新还带了 Story 相册、礼物收藏、个人资料评分和 BotFather 小程序，都是同一批上的。</p>
+<h3 id="标签搜索：免费，但只能搜打了标签的帖子"><a href="#标签搜索：免费，但只能搜打了标签的帖子" class="headerlink" title="#标签搜索：免费，但只能搜打了标签的帖子"></a>#标签搜索：免费，但只能搜打了标签的帖子</h3><p>这条是免费用户搜公开帖子内容的正路，很多人不知道。</p>
+<p>2024 年 5 月 31 日的官方更新里加了 Hashtag Search。官方原话是：标签现在也会显示来自公开频道的搜索结果，帮你发现新创作者、浏览热门话题。</p>
+<p>用法是在搜索框里输入一个标签，比如 <code>#AI</code>、<code>#开源</code>、<code>#教程</code>。点消息里的蓝色标签也能直接跳到搜索结果。</p>
+<p>和 Posts 的差别很实在：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Posts 标签</th>
+<th>#标签搜索</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>要不要 Premium</td>
+<td>要</td>
+<td>不要</td>
+</tr>
+<tr>
+<td>搜什么</td>
+<td>帖子正文里的任意关键词</td>
+<td>只搜打了这个标签的帖子</td>
+</tr>
+<tr>
+<td>覆盖面</td>
+<td>广，不依赖频道主是否打标签</td>
+<td>窄，频道主没打标签就搜不到</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>找一个具体的东西、软件名、事件</td>
+<td>逛某个话题下的内容</td>
+</tr>
+</tbody></table>
+<p>所以找具体东西用 Posts，逛话题用 #标签。频道主如果在每条帖子都打上标签，他的内容在 #标签搜索里的曝光会明显更好——这也是很多频道现在帖子末尾都带一串标签的原因。</p>
+<h2 id="相似频道和推荐频道：不搜关键词也能发现"><a href="#相似频道和推荐频道：不搜关键词也能发现" class="headerlink" title="相似频道和推荐频道：不搜关键词也能发现"></a>相似频道和推荐频道：不搜关键词也能发现</h2><p>这两个是官方给的另外两条发现路径，都不用输关键词。</p>
+<p><strong>相似频道（Similar Channels），2023 年 11 月 30 日上线。</strong> 加入一个频道后，你会看到一份相似公开频道的列表；也可以在频道资料页里找到这个入口。官方说明是：只有公开频道会出现在列表里，按订阅者群体的重合度自动挑选。</p>
+<p><strong>推荐频道，2024 年 4 月 25 日上线。</strong> 搜索界面新增的 Channels 标签里，除了你已关注的频道，还有一份推荐频道列表。官方特别说明：推荐只基于你已订阅频道的大致主题。</p>
+<p>这两条和 News 信息流的 For You 是一类东西，区别在于相似频道是从「你加了这个频道」推的，For You 是从「你最近在看什么」推的。用法上，相似频道适合从一个好频道顺藤摸瓜找同类，For You 适合漫无目的地刷。</p>
+<p>想按分类系统地逛，看<a href="https://tanqingbo.cn/telegram-channels-guide/">电报资源群怎么找：频道与群组导航入口合集</a>。</p>
+<h2 id="为什么中文这么难搜"><a href="#为什么中文这么难搜" class="headerlink" title="为什么中文这么难搜"></a>为什么中文这么难搜</h2><p>这个问题必须老实说：<strong>官方从没公开过搜索的排序规则和分词机制，所以没有任何权威答案。</strong> 网上所有解释都是第三方推测。</p>
+<p>能确定观察到的现象有这几条：</p>
+<ul>
+<li><strong>名称和用户名的匹配最准。</strong> 知道 @用户名 就能直接搜到，关键词匹配弱得多</li>
+<li><strong>中文长词命中率明显低于英文短词。</strong> 搜「复仇者联盟4中字」基本没有结果，搜「复仇者」或 <code>marvel</code> 就有</li>
+<li><strong>同名频道太多时排序很迷。</strong> 订阅数、活跃度、注册时间可能都在权重里，但没人知道怎么算</li>
+<li><strong>新频道、改过名的频道容易搜不到。</strong> 索引更新有延迟</li>
+<li><strong>私密群组和私密频道根本不在索引里。</strong> 这不是「难搜」，是设计上就搜不到</li>
+</ul>
+<p>还有一个经常被误会的点：搜不到不等于不存在。有些群根本不是通过公开搜索分发的，得靠邀请链接；有些频道名字里压根不含你想搜的词。</p>
+<p>绕开的办法有两个：一是走 #标签搜索，它不依赖频道名称，频道主只要打了标签就能被搜到；二是走上面说的相似频道，从一个已经找到的好频道顺藤摸瓜。</p>
+<p>所以站内几篇旧文里「官方搜索对中文资源几乎没用」这句话，严格讲只对了后半句——<strong>在找中文资源这件事上它确实不够用</strong>，但这不等于自带搜索没用，它在你自己的聊天记录和公开帖子这两块反而是别的工具替代不了的。</p>
+<h2 id="网上流传的搜索语法，别轻信"><a href="#网上流传的搜索语法，别轻信" class="headerlink" title="网上流传的搜索语法，别轻信"></a>网上流传的搜索语法，别轻信</h2><p>这一节可能是这篇最省事的一节。网上教 Telegram 搜索技巧的文章里，经常出现这类写法：</p>
+<ul>
+<li><code>关键词 from:用户名</code>——按发送者筛</li>
+<li><code>关键词 -广告</code>——减号排除某个词</li>
+<li><code>"完整短语"</code>——双引号精确匹配</li>
+</ul>
+<p><strong>这些我都没查到官方依据。</strong> Telegram 官方博客和 FAQ 里没有任何关于搜索语法的文档，这些写法主要在第三方教程站之间互相转载，来源链条往上追就断了。引号那条更乱，有的站点说双引号，有的说英文单引号，彼此不一致。</p>
+<p>另外还有一种说法是「2026 年 4 月起 Telegram 官方原生支持中文搜索，由 AI 驱动」——这个说法只在个别第三方 wiki 上出现，官方博客 2026 年的更新里没有对应公告，截至 2026 年 8 月 25 日最后一篇官方博客也没提过。<strong>在官方确认之前，别把它当成事实。</strong></p>
+<p>所以真正确定有效的只有两样：<strong>搜索界面的分类标签</strong>，和<strong>聊天内搜索的日历筛选</strong>。这两样是客户端里实际存在的按钮，不是语法。</p>
+<h2 id="什么时候用自带搜索，什么时候用机器人"><a href="#什么时候用自带搜索，什么时候用机器人" class="headerlink" title="什么时候用自带搜索，什么时候用机器人"></a>什么时候用自带搜索，什么时候用机器人</h2><p>这三个工具不是替代关系，是三种不同场景：</p>
+<table>
+<thead>
+<tr>
+<th>你知道什么</th>
+<th>用什么</th>
+<th>入口</th>
+<th>免费</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>消息在哪个对话里</td>
+<td>聊天内搜索</td>
+<td>进对话点搜索，配类型标签和日历</td>
+<td>是</td>
+</tr>
+<tr>
+<td>频道或群的准确名字、@用户名</td>
+<td>全局搜索</td>
+<td>顶部搜索框</td>
+<td>是</td>
+</tr>
+<tr>
+<td>某个词在公开频道里出现过</td>
+<td>Posts 标签</td>
+<td>顶部搜索框切 Posts</td>
+<td>否，要 Premium</td>
+</tr>
+<tr>
+<td>想逛某个话题下的内容</td>
+<td>#标签搜索</td>
+<td>搜索框输 <code>#话题</code></td>
+<td>是</td>
+</tr>
+<tr>
+<td>已经有一个好频道，想找同类</td>
+<td>相似频道</td>
+<td>频道资料页</td>
+<td>是</td>
+</tr>
+<tr>
+<td>中文主题词，想找资源、文件、影视</td>
+<td>搜索机器人</td>
+<td><a href="https://tanqingbo.cn/telegram-search/">电报怎么搜索资源</a></td>
+<td>是</td>
+</tr>
+<tr>
+<td>英文主题词，找英文频道和内容</td>
+<td>英文搜索机器人</td>
+<td><a href="https://tanqingbo.cn/telegram-english-search-bots/">Telegram英文搜索机器人</a></td>
+<td>是</td>
+</tr>
+<tr>
+<td>完全不知道该搜什么词</td>
+<td>分类导航</td>
+<td><a href="https://tanqingbo.cn/telegram-channels-guide/">电报资源群怎么找</a></td>
+<td>是</td>
+</tr>
+</tbody></table>
+<p>一个实用组合：<strong>先用自带搜索找准频道名，再用机器人搜内容。</strong> 比如你搜「Python」在 Channels 标签里找到几个像样的频道，记下名字；然后去机器人那边搜具体的教程、文件，它索引池更大、还能按视频文件类型筛。反过来，知道某个资源大概在哪个频道里，直接进频道用聊天内搜索最省事。</p>
+<p>2026 年 12 月上线的 News 信息流又多了第四条路：For You 标签会按你已经在看的内容推你没订阅的公开频道，是官方第一个不靠关键词的发现机制。看<a href="https://tanqingbo.cn/telegram-news-feed/">Telegram News 信息流怎么用</a>。</p>
+<h2 id="搜索安全：一条要知道的规则"><a href="#搜索安全：一条要知道的规则" class="headerlink" title="搜索安全：一条要知道的规则"></a>搜索安全：一条要知道的规则</h2><p>搜公开内容本身没问题，但有一条 2024 年的公告值得知道。</p>
+<p>2024 年 9 月，Pavel Durov 在自己的频道里说，Telegram 的搜索功能比同类应用更强、能找公开频道和机器人，但被部分违反服务条款的人滥用来卖违禁品。官方做了三件事：</p>
+<ol>
+<li>专门团队用 AI 提升搜索的安全性，已识别的违规内容无法访问</li>
+<li>更新了服务条款和隐私政策</li>
+<li>明确违规者的 IP 地址和手机号，可能应合法要求提供给执法机构</li>
+</ol>
+<p>正常搜索不受任何影响。但别去搜、别去传播违禁内容——这条规则的触发点在行为，不在功能。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="Telegram-自带搜索能搜到什么？"><a href="#Telegram-自带搜索能搜到什么？" class="headerlink" title="Telegram 自带搜索能搜到什么？"></a>Telegram 自带搜索能搜到什么？</h3><p>三层。第一层是你自己的聊天记录、媒体、链接、文件、语音，这是最常用也最好用的部分。第二层是公开的频道、群组、机器人、用户，靠名称和 @用户名 匹配。第三层是公开频道发过的帖子，两条路：Posts 标签（2025 年 7 月 31 日上线，仅 Premium）和 #标签搜索（2024 年 5 月 31 日上线，免费）。</p>
+<h3 id="为什么-Telegram-搜中文群组和频道这么难？"><a href="#为什么-Telegram-搜中文群组和频道这么难？" class="headerlink" title="为什么 Telegram 搜中文群组和频道这么难？"></a>为什么 Telegram 搜中文群组和频道这么难？</h3><p>官方从没公开过搜索的排序和分词规则，所以没有权威答案。普遍观察是：自带搜索对名称和 @用户名 的匹配最准，中文长词命中率明显低于英文短词；同名频道多、简介写得乱、频道刚建或改名，都会影响能不能被搜到。搜中文资源，第三方搜索机器人的索引池比自带搜索大得多。</p>
+<h3 id="Posts-标签是什么？免费用户能用吗？"><a href="#Posts-标签是什么？免费用户能用吗？" class="headerlink" title="Posts 标签是什么？免费用户能用吗？"></a>Posts 标签是什么？免费用户能用吗？</h3><p>Posts 是搜索界面里的一个标签，2025 年 7 月 31 日随官方更新上线，用来搜公开频道发布过的帖子——不用先加入频道，也不用知道频道名。官方公告写的是「初期仅对 Telegram Premium 用户开放」，免费账号点进去看到的是 Premium 推广。据 OnlyTG 实测，Premium 每天有 10 次免费额度，重复搜同一个词不扣额度，超出后每次 10 Stars。</p>
+<h3 id="网上教的-from-语法、减号排除、双引号精确匹配是真的吗？"><a href="#网上教的-from-语法、减号排除、双引号精确匹配是真的吗？" class="headerlink" title="网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？"></a>网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？</h3><p>查不到官方依据。Telegram 官方博客和 FAQ 都没有公布过任何搜索语法文档，这些写法主要在第三方教程站之间互相转载。引号那条目前只有个别站点提到用单引号。真正确定有效的只有两类：搜索界面的分类标签，和聊天内搜索的日历筛选。</p>
+<h3 id="怎么按日期找旧消息？"><a href="#怎么按日期找旧消息？" class="headerlink" title="怎么按日期找旧消息？"></a>怎么按日期找旧消息？</h3><p>在具体对话里点搜索，输入关键词后点左下角的日历图标选日期，只看那天的消息。另一种是直接在搜索框里输日期：输 2021 筛出 2021 年，输 01.2021 或 Jan 2021 筛出 2021 年 1 月，输 01.13.2021 筛出具体某天。</p>
+<h3 id="搜索界面的分类标签有哪些？"><a href="#搜索界面的分类标签有哪些？" class="headerlink" title="搜索界面的分类标签有哪些？"></a>搜索界面的分类标签有哪些？</h3><p>分两组。聊天内搜索的筛选标签是 Chats、Media、Links、Files、Music、Voice，这是很早就有的老功能。顶部全局搜索的标签是 2024 年之后陆续加的：Channels 标签（2024 年 4 月）、Posts 标签（2025 年 7 月），2025 年 1 月 1 日还加了按私聊、群组、频道筛选的过滤器。具体显示哪几个跟客户端版本和账号状态有关。</p>
+<h3 id="自带搜索和搜索机器人该用哪个？"><a href="#自带搜索和搜索机器人该用哪个？" class="headerlink" title="自带搜索和搜索机器人该用哪个？"></a>自带搜索和搜索机器人该用哪个？</h3><p>看你知道什么。知道准确名字或 @用户名，用自带搜索最快最准；只知道中文主题词、要找资源文件，用搜索机器人，它们的索引池更大、还能按群组频道视频文件筛选；想找某个公开频道里发过的具体内容，用 Posts。三个不是替代关系，是不同场景。</p>
+<h3 id="免费用户怎么搜公开频道的帖子？"><a href="#免费用户怎么搜公开频道的帖子？" class="headerlink" title="免费用户怎么搜公开频道的帖子？"></a>免费用户怎么搜公开频道的帖子？</h3><p>用 #标签搜索。2024 年 5 月 31 日官方更新里加了 Hashtag Search，标签搜索结果会带出公开频道的内容，官方原话是「帮你发现新创作者、浏览热门话题」。这条是免费的，不用 Premium。局限是只能搜带标签的帖子，频道主没打标签的内容搜不到。</p>
+<h3 id="相似频道和推荐频道怎么用？"><a href="#相似频道和推荐频道怎么用？" class="headerlink" title="相似频道和推荐频道怎么用？"></a>相似频道和推荐频道怎么用？</h3><p>两个都是官方给的「不用搜关键词」的发现方式。相似频道（Similar Channels，2023 年 11 月 30 日上线）在你加入一个频道后显示一份相似公开频道列表，也能在频道资料页找到，按订阅者重合度自动挑选。推荐频道（2024 年 4 月 25 日上线）在搜索界面的 Channels 标签里，只根据你已订阅频道的主题推。</p>
+<h3 id="用自带搜索安全吗？"><a href="#用自带搜索安全吗？" class="headerlink" title="用自带搜索安全吗？"></a>用自带搜索安全吗？</h3><p>搜公开内容本身没问题，但要注意 2024 年 9 月 Durov 公开说过：搜索功能被部分人滥用来卖违禁品，官方用 AI 加强了审核，已识别的违规内容无法访问；同时更新了条款，违规者的 IP 地址和手机号可能应合法要求提供给执法机构。正常搜索不受影响，别去搜、别去传播违禁内容。</p>
+		
+  </div>	
+
+<div>
+  
+  <div class="post-note note-warning copyright" style="margin-top: 42px">
+    <p><span style="font-weight: bold;">作者：</span><a target="_blank" rel="nofollow noopener noreferrer" href="https://tanqingbo.cn/about">IT码农</a></p>
+    <p><span style="font-weight: bold;">文章链接：</span><a target="_blank" rel="nofollow noopener noreferrer" href="https://tanqingbo.cn/telegram-built-in-search/">https://tanqingbo.cn/telegram-built-in-search/</a></p>
+    <p><span style="font-weight: bold;">版权声明：</span>本博客所有文章除特别声明外，均采用<a target="_blank" rel="noopener external nofollow noreferrer" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0 协议</a>。转载请注明出处！</p>
+  </div>
+  
+  </div>
+</article>
+
+
+<div class="card card-content related-card">
+  <div class="related-title">相关文章</div>
+  <ul class="related-list">
+    
+    <li class="related-item">
+      <a href="/telegram-search/" class="related-link">
+        <span class="related-post-title">电报怎么搜索资源：搜索机器人实测与找群技巧</span>
+        <span class="related-date">2026-07-01</span>
+      </a>
+    </li>
+    
+    <li class="related-item">
+      <a href="/telegram-english-search-bots/" class="related-link">
+        <span class="related-post-title">Telegram英文搜索机器人：怎么找、怎么用</span>
+        <span class="related-date">2026-12-14</span>
+      </a>
+    </li>
+    
+    <li class="related-item">
+      <a href="/Telegram/" class="related-link">
+        <span class="related-post-title">Telegram 搜索机器人 Top10：哪个最好用</span>
+        <span class="related-date">2026-05-26</span>
+      </a>
+    </li>
+    
+    <li class="related-item">
+      <a href="/telegram-channels-guide/" class="related-link">
+        <span class="related-post-title">电报资源群怎么找：频道与群组导航入口合集</span>
+        <span class="related-date">2026-11-04</span>
+      </a>
+    </li>
+    
+    <li class="related-item">
+      <a href="/telegram-news-feed/" class="related-link">
+        <span class="related-post-title">Telegram News 信息流怎么用：频道推荐与退订两步</span>
+        <span class="related-date">2026-12-17</span>
+      </a>
+    </li>
+    
+  </ul>
+</div>
+
+<div class="nav nav-post">
+  
+  
+  <div class="nav-item-next">
+    <a href="/telegram-news-feed/" class="nav-link">
+      <div>
+        <div class="nav-label">下一篇</div>
+        
+        <div class="nav-title">Telegram News 信息流怎么用（2026）：频道推荐与退订两步 </div>
+        
+      </div>
+      <i class="iconfont icon-right nav-next-icon"></i>
+    </a>
+  </div>
+  
+</div>
+
+<div class="card card-content comment-card" style="margin-top: 16px;">
+  <div class="comment-card-title">评论</div>
+  
+  <div id="tcomment"></div>
+  
+  
+  <div id="tcomment-fallback" style="display:none;padding:14px 16px;border:1px dashed rgba(128,128,128,.45);border-radius:8px;font-size:14px;line-height:1.85;color:inherit;">
+    <p style="margin:0;">评论功能维护中，预计 12 月 21 日恢复。急事可以通过 Telegram 找我。</p>
+    
+    <p style="margin:6px 0 0;"><a href="/telegram-guide/">去 Telegram 交流</a></p>
+    
+  </div>
+  
+
+  <script>
+    // 架构（2026-12-08 Netlify credits 优化，源码级拆解 twikoo.min.js@2.0.17 后设计）：
+    // 1) 点进页面立刻 +1 阅读：直接向 envId 发 1 次 COUNTER_GET（url 用 decodeURIComponent 的
+    //    path，计数落 counter 原文行，收敛行分裂；localhost 不计数）。post.ejs 已不放
+    //    #twikoo_visitors —— twikoo 客户端 Ui() 检测不到该元素就不发计数请求，天然防双计数。
+    // 2) 顶部阅读量数字：post.ejs 用部署快照（source/_data/page-views.yml）服务端直出，零后端调用。
+    // 3) 评论区懒加载：滚进视口（提前 400px）+ 页面出现过真人信号（指针/键盘/滚轮/触摸任一）
+    //    才 loadScript + twikoo.init → 只发 GET_CONFIG + COMMENT_GET 两连调用。
+    //    不滚到评论区的访客与不交互的爬虫都不触发（每页调用量 3 → 1）。
+    // 4) GET_CONFIG 前端缓存 24h（monkey-patch fetch，命中 localStorage 直接回放响应），
+    //    回访页面再省 1 次。协议已对齐 min.js：POST envId，body 为
+    //    JSON.stringify({accessToken,...,event,...,envId})。
+
+    var _env = 'https://comment.aikits.cc/.netlify/functions/twikoo';
+
+    // ---------- 1) 点进即计数（fire-and-forget，失败静默） ----------
+    (function () {
+      var _local = ['localhost', '127.0.0.1', '0.0.0.0', '::1'];
+      if (_local.indexOf(window.location.hostname) !== -1) return; // 本地预览不计数
+      if (!window.fetch) return;
+      var _tk = null;
+      try { _tk = localStorage.getItem('twikoo-access-token'); } catch (e) {}
+      try {
+        fetch(_env, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            accessToken: _tk,
+            event: 'COUNTER_GET',
+            envId: _env,
+            url: decodeURIComponent(window.location.pathname),
+            href: window.location.href,
+            title: document.title
+          })
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+
+    // ---------- 2) GET_CONFIG 本地缓存 24h（省 1/3 调用） ----------
+    (function () {
+      if (!window.fetch) return;
+      var _orig = window.fetch.bind(window);
+      var _KEY = 'twikoo-config-cache-v1', _TTL = 86400e3;
+      window.fetch = function (input, init) {
+        try {
+          var _url = typeof input === 'string' ? input : (input && input.url) || '';
+          var _body = init && typeof init.body === 'string' ? init.body : '';
+          var _isPost = init && init.method && String(init.method).toUpperCase() === 'POST';
+          if (_isPost && _url === _env && _body.indexOf('"event":"GET_CONFIG"') > -1) {
+            var cached = null;
+            try { cached = JSON.parse(localStorage.getItem(_KEY) || 'null'); } catch (e) {}
+            if (cached && cached.v && (Date.now() - cached.t) < _TTL) {
+              // 命中：回放缓存的完整响应 JSON（{code:0,data:...}），与真实后端响应同构
+              return Promise.resolve(new Response(JSON.stringify(cached.v), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+              }));
+            }
+            return _orig(input, init).then(function (res) {
+              try {
+                res.clone().text().then(function (txt) {
+                  var j;
+                  try { j = JSON.parse(txt); } catch (e) { return; }
+                  if (j && j.code === 0) {
+                    try { localStorage.setItem(_KEY, JSON.stringify({ t: Date.now(), v: j })); } catch (e) {}
+                  }
+                }).catch(function () {});
+              } catch (e) {}
+              return res;
+            });
+          }
+        } catch (e) {}
+        return _orig(input, init);
+      };
+    })();
+
+    // ---------- 3) 降级提示（后端不可用时替代原始报错；只在 init 发起后才武装，懒加载期不误报） ----------
+    var _showTcommentFallback = function () {
+      var fb = document.getElementById('tcomment-fallback');
+      if (!fb || fb.getAttribute('data-shown') === '1') return;
+      fb.setAttribute('data-shown', '1');
+      fb.style.display = 'block';
+      var box = document.getElementById('tcomment');
+      if (box) box.style.display = 'none';
+      // 阅读量是快照直出的静态数字，后端挂了也照样正确，不再隐藏
+    };
+    var _clearTcommentFallback = function () {
+      var fb = document.getElementById('tcomment-fallback');
+      if (!fb) return;
+      fb.style.display = 'none';
+      fb.removeAttribute('data-shown');
+    };
+    // Twikoo 后端不可用时会在 #tcomment 里渲染 .tk-error 报错块（"请求被跨域策略拦截 / Failed to fetch"）
+    // 注意：报错时评论表单 .tk-submit 照样已经渲染出来了，所以不能只看表单在不在
+    var _tcommentFailed = function () {
+      var box = document.getElementById('tcomment');
+      return !!(box && box.querySelector('.tk-error'));
+    };
+    var _tcommentReady = function () {
+      var box = document.getElementById('tcomment');
+      return !!(box && box.querySelector('.tk-submit, .tk-comments, .tk-comment')) && !_tcommentFailed();
+    };
+    var _judgeTcomment = function () {
+      if (_tcommentFailed()) _showTcommentFallback();
+      else if (_tcommentReady()) _clearTcommentFallback();
+    };
+    var _armWatchers = function () {
+      // 兜底：init 发起 9 秒后仍没渲染出评论框就判定后端不可用（init 的 Promise 兜不住 CDN 半死的情况）
+      setTimeout(function () {
+        if (_tcommentReady()) _clearTcommentFallback();
+        else _showTcommentFallback();
+      }, 9000);
+      // 实时判定：报错块一出现立刻降级；评论框迟到出现则撤销降级块
+      if (window.MutationObserver) {
+        var _box = document.getElementById('tcomment');
+        if (_box) {
+          new MutationObserver(_judgeTcomment).observe(_box, { childList: true, subtree: true });
+        }
+      }
+    };
+
+    // ---------- 4) 评论区懒加载：真人信号 + 滚进视口，二者齐备才 init ----------
+    var _started = false;
+    var _startInit = function () {
+      if (_started) return;
+      _started = true;
+      _armWatchers();
+      // 与 valine.ejs 同架构：不能用 window.onload（hexo-offline-popup 的
+      // sw-register 会闷死初始化），一律 loadScript 回调。
+      // path 原样传 location.pathname：评论线程 key 必须与历史数据（编码形态）一致，不能解码！
+      // 计数已前置单独处理，init 检测不到 #twikoo_visitors 不会再发 COUNTER_GET。
+      loadScript("https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js", function () {
+        try {
+          var _p = twikoo.init({
+            envId: _env,
+            el: '#tcomment',
+            path: window.location.pathname,
+            lang: 'zh-CN'
+          });
+          if (_p && typeof _p.catch === 'function') _p.catch(_showTcommentFallback);
+        } catch (e) {
+          _showTcommentFallback();
+        }
+      }, _showTcommentFallback);
+    };
+
+    // 真人信号：指针/键盘/滚轮/触摸任一出现（真人阅读必然发生；纯爬虫一般没有）
+    var _human = false;
+    var _sigEvents = ['pointermove', 'mousemove', 'keydown', 'wheel', 'touchstart'];
+    var _markHuman = function () {
+      _human = true;
+      for (var i = 0; i < _sigEvents.length; i++) {
+        document.removeEventListener(_sigEvents[i], _markHuman, true);
+      }
+      _tryStart();
+    };
+    for (var i = 0; i < _sigEvents.length; i++) {
+      document.addEventListener(_sigEvents[i], _markHuman, { capture: true, passive: true });
+    }
+
+    // 视口条件：评论区进入视口（提前 400px 触发，读到接近底部就加载）
+    var _inView = false;
+    var _tryStart = function () {
+      if (_human && _inView) _startInit();
+    };
+    var _tEl = document.getElementById('tcomment');
+    if (window.IntersectionObserver && _tEl) {
+      var _io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            _inView = true;
+            _io.disconnect();
+            _tryStart();
+            break;
+          }
+        }
+      }, { rootMargin: '400px 0px 400px 0px' });
+      _io.observe(_tEl);
+    } else {
+      // 老浏览器无 IO：退化为「有真人信号即加载」
+      _inView = true;
+    }
+  </script>
+
+
+</div>
+
+<div class="card card-content toc-card" id="mobiletoc">
+  <div class="toc-header"><i class="iconfont icon-menu" style="padding-right: 2px;"></i>目录</div>
+<ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#30-%E7%A7%92%E9%80%9F%E7%AD%94"><span class="toc-number">1.</span> <span class="toc-text">30 秒速答</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E6%90%9C%E7%9A%84%E6%98%AF%E4%B8%89%E5%B1%82%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.</span> <span class="toc-text">自带搜索搜的是三层东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE"><span class="toc-number">3.</span> <span class="toc-text">搜索界面的分类标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF"><span class="toc-number">4.</span> <span class="toc-text">按日期找旧消息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.</span> <span class="toc-text">Posts 标签：搜公开频道的帖子</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E5%85%B3%E9%94%AE%E8%AF%8D%E5%85%A8%E6%96%87%E6%90%9C%EF%BC%8C%E8%A6%81-Premium"><span class="toc-number">5.1.</span> <span class="toc-text">Posts 标签：关键词全文搜，要 Premium</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E6%90%9C%E7%B4%A2%EF%BC%9A%E5%85%8D%E8%B4%B9%EF%BC%8C%E4%BD%86%E5%8F%AA%E8%83%BD%E6%90%9C%E6%89%93%E4%BA%86%E6%A0%87%E7%AD%BE%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.2.</span> <span class="toc-text">#标签搜索：免费，但只能搜打了标签的帖子</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%EF%BC%9A%E4%B8%8D%E6%90%9C%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B9%9F%E8%83%BD%E5%8F%91%E7%8E%B0"><span class="toc-number">6.</span> <span class="toc-text">相似频道和推荐频道：不搜关键词也能发现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%AD%E6%96%87%E8%BF%99%E4%B9%88%E9%9A%BE%E6%90%9C"><span class="toc-number">7.</span> <span class="toc-text">为什么中文这么难搜</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%B5%81%E4%BC%A0%E7%9A%84%E6%90%9C%E7%B4%A2%E8%AF%AD%E6%B3%95%EF%BC%8C%E5%88%AB%E8%BD%BB%E4%BF%A1"><span class="toc-number">8.</span> <span class="toc-text">网上流传的搜索语法，别轻信</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E6%9C%BA%E5%99%A8%E4%BA%BA"><span class="toc-number">9.</span> <span class="toc-text">什么时候用自带搜索，什么时候用机器人</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%EF%BC%9A%E4%B8%80%E6%9D%A1%E8%A6%81%E7%9F%A5%E9%81%93%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">10.</span> <span class="toc-text">搜索安全：一条要知道的规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">11.</span> <span class="toc-text">常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Telegram-%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E8%83%BD%E6%90%9C%E5%88%B0%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">11.1.</span> <span class="toc-text">Telegram 自带搜索能搜到什么？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-Telegram-%E6%90%9C%E4%B8%AD%E6%96%87%E7%BE%A4%E7%BB%84%E5%92%8C%E9%A2%91%E9%81%93%E8%BF%99%E4%B9%88%E9%9A%BE%EF%BC%9F"><span class="toc-number">11.2.</span> <span class="toc-text">为什么 Telegram 搜中文群组和频道这么难？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E8%83%BD%E7%94%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.3.</span> <span class="toc-text">Posts 标签是什么？免费用户能用吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%95%99%E7%9A%84-from-%E8%AF%AD%E6%B3%95%E3%80%81%E5%87%8F%E5%8F%B7%E6%8E%92%E9%99%A4%E3%80%81%E5%8F%8C%E5%BC%95%E5%8F%B7%E7%B2%BE%E7%A1%AE%E5%8C%B9%E9%85%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97%EF%BC%9F"><span class="toc-number">11.4.</span> <span class="toc-text">网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF%EF%BC%9F"><span class="toc-number">11.5.</span> <span class="toc-text">怎么按日期找旧消息？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-number">11.6.</span> <span class="toc-text">搜索界面的分类标签有哪些？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%92%8C%E6%90%9C%E7%B4%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%A5%E7%94%A8%E5%93%AA%E4%B8%AA%EF%BC%9F"><span class="toc-number">11.7.</span> <span class="toc-text">自带搜索和搜索机器人该用哪个？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E6%80%8E%E4%B9%88%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90%EF%BC%9F"><span class="toc-number">11.8.</span> <span class="toc-text">免费用户怎么搜公开频道的帖子？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%E6%80%8E%E4%B9%88%E7%94%A8%EF%BC%9F"><span class="toc-number">11.9.</span> <span class="toc-text">相似频道和推荐频道怎么用？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.10.</span> <span class="toc-text">用自带搜索安全吗？</span></a></li></ol></li></ol>
+</div></main>
+          <aside class="left-column">
+            
+            <div class="card card-author">
+              
+<img src="/img/logo.webp" class="author-img" alt="IT码农 - tanqingbo.cn 博客作者头像">
+
+<p class="author-name">IT&nbsp;码&nbsp;农</p>
+<p class="author-description">专注于AI教程与科学上网</p>
+<div class="author-message">
+  <a class="author-posts-count" href="/archives">
+    <span>459</span>
+    <span>文章</span>
+  </a>
+  <a class="author-categories-count" href="/categories">
+    <span>8</span>
+    <span>分类</span>
+  </a>
+  <a class="author-tags-count" href="/tags">
+    <span>481</span>
+    <span>标签</span>
+  </a>
+</div>
+
+<div class="author-card-society">
+  
+    <div class="author-card-society-icon">
+      <a href="/%E7%A7%91%E5%AD%A6%E4%B8%8A%E7%BD%91%E4%B9%8BVPN%E7%AF%87/">
+        <i class="iconfont icon-wechat society-icon"></i>
+      </a>
+    </div>
+  
+    <div class="author-card-society-icon">
+      <a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/tqb4342">
+        <i class="iconfont icon-github society-icon"></i>
+      </a>
+    </div>
+  
+    <div class="author-card-society-icon">
+      <a href="/Win-OpenInternet/">
+        <i class="iconfont icon-sina society-icon"></i>
+      </a>
+    </div>
+  
+</div>
+
+<a class="author-ai-tools" href="https://aikits.cc/ai-tools/" target="_blank" rel="noopener external nofollow noreferrer" title="精选 100 个 AI 工具，分类清晰持续更新">
+  <i class="iconfont icon-fenlei"></i>
+  AI 工具箱
+</a>
+            </div>
+            
+            <div class="sticky-tablet">
+  
+  
+  <article class="display-when-two-columns spacer">
+    <div class="card card-content toc-card">
+      <div class="toc-header"><i class="iconfont icon-menu" style="padding-right: 2px;"></i>目录</div>
+<ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#30-%E7%A7%92%E9%80%9F%E7%AD%94"><span class="toc-number">1.</span> <span class="toc-text">30 秒速答</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E6%90%9C%E7%9A%84%E6%98%AF%E4%B8%89%E5%B1%82%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.</span> <span class="toc-text">自带搜索搜的是三层东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE"><span class="toc-number">3.</span> <span class="toc-text">搜索界面的分类标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF"><span class="toc-number">4.</span> <span class="toc-text">按日期找旧消息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.</span> <span class="toc-text">Posts 标签：搜公开频道的帖子</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E5%85%B3%E9%94%AE%E8%AF%8D%E5%85%A8%E6%96%87%E6%90%9C%EF%BC%8C%E8%A6%81-Premium"><span class="toc-number">5.1.</span> <span class="toc-text">Posts 标签：关键词全文搜，要 Premium</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E6%90%9C%E7%B4%A2%EF%BC%9A%E5%85%8D%E8%B4%B9%EF%BC%8C%E4%BD%86%E5%8F%AA%E8%83%BD%E6%90%9C%E6%89%93%E4%BA%86%E6%A0%87%E7%AD%BE%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.2.</span> <span class="toc-text">#标签搜索：免费，但只能搜打了标签的帖子</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%EF%BC%9A%E4%B8%8D%E6%90%9C%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B9%9F%E8%83%BD%E5%8F%91%E7%8E%B0"><span class="toc-number">6.</span> <span class="toc-text">相似频道和推荐频道：不搜关键词也能发现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%AD%E6%96%87%E8%BF%99%E4%B9%88%E9%9A%BE%E6%90%9C"><span class="toc-number">7.</span> <span class="toc-text">为什么中文这么难搜</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%B5%81%E4%BC%A0%E7%9A%84%E6%90%9C%E7%B4%A2%E8%AF%AD%E6%B3%95%EF%BC%8C%E5%88%AB%E8%BD%BB%E4%BF%A1"><span class="toc-number">8.</span> <span class="toc-text">网上流传的搜索语法，别轻信</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E6%9C%BA%E5%99%A8%E4%BA%BA"><span class="toc-number">9.</span> <span class="toc-text">什么时候用自带搜索，什么时候用机器人</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%EF%BC%9A%E4%B8%80%E6%9D%A1%E8%A6%81%E7%9F%A5%E9%81%93%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">10.</span> <span class="toc-text">搜索安全：一条要知道的规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">11.</span> <span class="toc-text">常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Telegram-%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E8%83%BD%E6%90%9C%E5%88%B0%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">11.1.</span> <span class="toc-text">Telegram 自带搜索能搜到什么？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-Telegram-%E6%90%9C%E4%B8%AD%E6%96%87%E7%BE%A4%E7%BB%84%E5%92%8C%E9%A2%91%E9%81%93%E8%BF%99%E4%B9%88%E9%9A%BE%EF%BC%9F"><span class="toc-number">11.2.</span> <span class="toc-text">为什么 Telegram 搜中文群组和频道这么难？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E8%83%BD%E7%94%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.3.</span> <span class="toc-text">Posts 标签是什么？免费用户能用吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%95%99%E7%9A%84-from-%E8%AF%AD%E6%B3%95%E3%80%81%E5%87%8F%E5%8F%B7%E6%8E%92%E9%99%A4%E3%80%81%E5%8F%8C%E5%BC%95%E5%8F%B7%E7%B2%BE%E7%A1%AE%E5%8C%B9%E9%85%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97%EF%BC%9F"><span class="toc-number">11.4.</span> <span class="toc-text">网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF%EF%BC%9F"><span class="toc-number">11.5.</span> <span class="toc-text">怎么按日期找旧消息？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-number">11.6.</span> <span class="toc-text">搜索界面的分类标签有哪些？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%92%8C%E6%90%9C%E7%B4%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%A5%E7%94%A8%E5%93%AA%E4%B8%AA%EF%BC%9F"><span class="toc-number">11.7.</span> <span class="toc-text">自带搜索和搜索机器人该用哪个？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E6%80%8E%E4%B9%88%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90%EF%BC%9F"><span class="toc-number">11.8.</span> <span class="toc-text">免费用户怎么搜公开频道的帖子？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%E6%80%8E%E4%B9%88%E7%94%A8%EF%BC%9F"><span class="toc-number">11.9.</span> <span class="toc-text">相似频道和推荐频道怎么用？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.10.</span> <span class="toc-text">用自带搜索安全吗？</span></a></li></ol></li></ol>
+    </div>
+  </article>
+  
+  
+  <article class="card card-content categories-widget">
+    <div class="categories-card">
+  <div class="categories-header"><i class="iconfont icon-fenlei" style="padding-right: 2px;"></i>分类</div>
+  <div class="categories-list">
+    
+    
+      <a href="/categories/科学上网">
+        <div class="categories-list-item">
+          科学上网
+          <span class="categories-list-item-badge">83</span>
+        </div>
+      </a>
+    
+      <a href="/categories/编程学习">
+        <div class="categories-list-item">
+          编程学习
+          <span class="categories-list-item-badge">68</span>
+        </div>
+      </a>
+    
+      <a href="/categories/AI大模型">
+        <div class="categories-list-item">
+          AI大模型
+          <span class="categories-list-item-badge">40</span>
+        </div>
+      </a>
+    
+      <a href="/categories/海外热门">
+        <div class="categories-list-item">
+          海外热门
+          <span class="categories-list-item-badge">36</span>
+        </div>
+      </a>
+    
+  </div>
+</div>
+  </article>
+  
+  <article class="card card-content tags-widget">
+    
+<div class="tags-card">
+  <div class="tags-header"><i class="iconfont icon-biaoqian" style="padding-right: 2px;"></i>热门标签</div>
+  <div class="tags-list">
+    
+    <a href="/tags/科学上网/" title="科学上网"><div class="tags-list-item">科学上网</div></a>
+    
+    <a href="/tags/翻墙/" title="翻墙"><div class="tags-list-item">翻墙</div></a>
+    
+    <a href="/tags/Clash/" title="Clash"><div class="tags-list-item">Clash</div></a>
+    
+    <a href="/tags/VPN/" title="VPN"><div class="tags-list-item">VPN</div></a>
+    
+    <a href="/tags/算法/" title="算法"><div class="tags-list-item">算法</div></a>
+    
+    <a href="/tags/Telegram/" title="Telegram"><div class="tags-list-item">Telegram</div></a>
+    
+    <a href="/tags/电报/" title="电报"><div class="tags-list-item">电报</div></a>
+    
+    <a href="/tags/ChatGPT/" title="ChatGPT"><div class="tags-list-item">ChatGPT</div></a>
+    
+    <a href="/tags/机场/" title="机场"><div class="tags-list-item">机场</div></a>
+    
+    <a href="/tags/Mihomo/" title="Mihomo"><div class="tags-list-item">Mihomo</div></a>
+    
+    <a href="/tags/AI工具/" title="AI工具"><div class="tags-list-item">AI工具</div></a>
+    
+    <a href="/tags/梯子/" title="梯子"><div class="tags-list-item">梯子</div></a>
+    
+    <a href="/tags/流媒体/" title="流媒体"><div class="tags-list-item">流媒体</div></a>
+    
+    <a href="/tags/即时通讯/" title="即时通讯"><div class="tags-list-item">即时通讯</div></a>
+    
+    <a href="/tags/电子书下载/" title="电子书下载"><div class="tags-list-item">电子书下载</div></a>
+    
+    <a href="/tags/大模型/" title="大模型"><div class="tags-list-item">大模型</div></a>
+    
+  </div>
+</div>
+
+  </article>
+  
+  
+</div>
+          </aside>
+          <aside class="right-column">
+            <div class="sticky-widescreen">
+
+<!--
+<article class="card card-content toc-card">
+<div style="">
+    <div style="float: left; width: 130px; height: 136px;">
+        <img class="adv" style="width: 100%; height: 100%; border: solid 1px #ddd;" src="/img/ewm.webp" alt="微信公众号 技术于货 二维码">
+    </div>
+    <div style="float: left; margin-left: 17px; margin-top: 12px;">
+        <div style="color:red; font-size: 18px; margin-bottom: 12px;margin-left: 4px;">关注我的公众号</div>
+        <small style="font-size: 0.9em;">
+            →「技术于货」每日推送<br>
+            →「免费资料」随时领取<br>
+            →「签到活动」每周福利<br>
+        </small>
+    </div>
+    <div style="clear: both;"></div>
+	<div style="font-size: 0.8em; margin: 15px 0 10px 0;">
+    <a href="/CSBook001/" target="_blank" style="color:orange;font-size: 15px;" rel="noopener noreferrer">扫描上方二维码，关注我的公众号</a>
+    <br>
+    <div style="height: 8px;"></div>
+    更多干货，等你来看，我在微信上等你!
+</div>
+</div>
+</article>
+-->
+
+<article class="card card-content toc-card">
+<div class="xingqiu-img"> <a href="/clash-guide/" target="_self"><img src="/img/202603151.webp" alt="科学上网工具推荐 - IT码农的互联网导航"></a></div>
+<!--
+<div style="clear: both;"></div>
+<div style="font-size: 0.8em; margin: 15px 0 10px 0;">
+	<strong><span style="caret-color: red;font-size: 15px;color: rgb(77, 168, 238);"><a href="https://tanqingbo.cn/about/" title="计算机专业经典书籍下载">扫码加入星球你将收获：</a></span></strong>
+    <div style="height: 8px;"></div>
+    1、主流互联网中找不到的副业赚钱方法，帮助你闷声赚钱；
+	<div style="height: 5px;"></div>
+	2、分享我的投资理财方法以及互联网中各种流量陷阱和套路；
+	<div style="height: 5px;"></div>
+	3、无限次向我提问，咨询成长方法、求学困惑、副业赚钱等问题。
+</div>
+-->
+</article>
+
+  
+  <article class="card card-content">
+    <div class="recent-posts-card">
+  <div class="recent-posts-header"><i class="iconfont icon-wenzhang_huaban" style="padding-right: 2px;"></i>最近文章</div>
+  <div class="recent-posts-list">
+    
+      <div class="recent-posts-item">
+        <div class="recent-posts-item-title">2026-12-21</div>
+        <a href="/telegram-built-in-search/"><div class="recent-posts-item-content">Telegram 自带搜索怎么用（2026）：能搜什么、Posts 标签与中文搜索</div></a>
+      </div>
+    
+      <div class="recent-posts-item">
+        <div class="recent-posts-item-title">2026-12-17</div>
+        <a href="/telegram-news-feed/"><div class="recent-posts-item-content">Telegram News 信息流怎么用（2026）：频道推荐与退订两步</div></a>
+      </div>
+    
+      <div class="recent-posts-item">
+        <div class="recent-posts-item-title">2026-12-14</div>
+        <a href="/telegram-english-search-bots/"><div class="recent-posts-item-content">Telegram英文搜索机器人（2026）：怎么找、怎么用</div></a>
+      </div>
+    
+      <div class="recent-posts-item">
+        <div class="recent-posts-item-title">2026-12-13</div>
+        <a href="/telegram-jisou-kuaisou/"><div class="recent-posts-item-content">极搜Bot、快搜怎么用（2026）：Telegram搜索机器人添加教程</div></a>
+      </div>
+    
+  </div>
+</div>
+  </article>
+  
+  
+  <article class="card card-content toc-card">
+    <div class="toc-header"><i class="iconfont icon-menu" style="padding-right: 2px;"></i>目录</div>
+<ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#30-%E7%A7%92%E9%80%9F%E7%AD%94"><span class="toc-number">1.</span> <span class="toc-text">30 秒速答</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E6%90%9C%E7%9A%84%E6%98%AF%E4%B8%89%E5%B1%82%E4%B8%9C%E8%A5%BF"><span class="toc-number">2.</span> <span class="toc-text">自带搜索搜的是三层东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE"><span class="toc-number">3.</span> <span class="toc-text">搜索界面的分类标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF"><span class="toc-number">4.</span> <span class="toc-text">按日期找旧消息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.</span> <span class="toc-text">Posts 标签：搜公开频道的帖子</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%EF%BC%9A%E5%85%B3%E9%94%AE%E8%AF%8D%E5%85%A8%E6%96%87%E6%90%9C%EF%BC%8C%E8%A6%81-Premium"><span class="toc-number">5.1.</span> <span class="toc-text">Posts 标签：关键词全文搜，要 Premium</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E6%90%9C%E7%B4%A2%EF%BC%9A%E5%85%8D%E8%B4%B9%EF%BC%8C%E4%BD%86%E5%8F%AA%E8%83%BD%E6%90%9C%E6%89%93%E4%BA%86%E6%A0%87%E7%AD%BE%E7%9A%84%E5%B8%96%E5%AD%90"><span class="toc-number">5.2.</span> <span class="toc-text">#标签搜索：免费，但只能搜打了标签的帖子</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%EF%BC%9A%E4%B8%8D%E6%90%9C%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B9%9F%E8%83%BD%E5%8F%91%E7%8E%B0"><span class="toc-number">6.</span> <span class="toc-text">相似频道和推荐频道：不搜关键词也能发现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%AD%E6%96%87%E8%BF%99%E4%B9%88%E9%9A%BE%E6%90%9C"><span class="toc-number">7.</span> <span class="toc-text">为什么中文这么难搜</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%B5%81%E4%BC%A0%E7%9A%84%E6%90%9C%E7%B4%A2%E8%AF%AD%E6%B3%95%EF%BC%8C%E5%88%AB%E8%BD%BB%E4%BF%A1"><span class="toc-number">8.</span> <span class="toc-text">网上流传的搜索语法，别轻信</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E6%9C%BA%E5%99%A8%E4%BA%BA"><span class="toc-number">9.</span> <span class="toc-text">什么时候用自带搜索，什么时候用机器人</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%EF%BC%9A%E4%B8%80%E6%9D%A1%E8%A6%81%E7%9F%A5%E9%81%93%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">10.</span> <span class="toc-text">搜索安全：一条要知道的规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">11.</span> <span class="toc-text">常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Telegram-%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E8%83%BD%E6%90%9C%E5%88%B0%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="toc-number">11.1.</span> <span class="toc-text">Telegram 自带搜索能搜到什么？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-Telegram-%E6%90%9C%E4%B8%AD%E6%96%87%E7%BE%A4%E7%BB%84%E5%92%8C%E9%A2%91%E9%81%93%E8%BF%99%E4%B9%88%E9%9A%BE%EF%BC%9F"><span class="toc-number">11.2.</span> <span class="toc-text">为什么 Telegram 搜中文群组和频道这么难？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Posts-%E6%A0%87%E7%AD%BE%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E8%83%BD%E7%94%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.3.</span> <span class="toc-text">Posts 标签是什么？免费用户能用吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E4%B8%8A%E6%95%99%E7%9A%84-from-%E8%AF%AD%E6%B3%95%E3%80%81%E5%87%8F%E5%8F%B7%E6%8E%92%E9%99%A4%E3%80%81%E5%8F%8C%E5%BC%95%E5%8F%B7%E7%B2%BE%E7%A1%AE%E5%8C%B9%E9%85%8D%E6%98%AF%E7%9C%9F%E7%9A%84%E5%90%97%EF%BC%9F"><span class="toc-number">11.4.</span> <span class="toc-text">网上教的 from: 语法、减号排除、双引号精确匹配是真的吗？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8C%89%E6%97%A5%E6%9C%9F%E6%89%BE%E6%97%A7%E6%B6%88%E6%81%AF%EF%BC%9F"><span class="toc-number">11.5.</span> <span class="toc-text">怎么按日期找旧消息？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%90%9C%E7%B4%A2%E7%95%8C%E9%9D%A2%E7%9A%84%E5%88%86%E7%B1%BB%E6%A0%87%E7%AD%BE%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F"><span class="toc-number">11.6.</span> <span class="toc-text">搜索界面的分类标签有哪些？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%92%8C%E6%90%9C%E7%B4%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%A5%E7%94%A8%E5%93%AA%E4%B8%AA%EF%BC%9F"><span class="toc-number">11.7.</span> <span class="toc-text">自带搜索和搜索机器人该用哪个？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%8D%E8%B4%B9%E7%94%A8%E6%88%B7%E6%80%8E%E4%B9%88%E6%90%9C%E5%85%AC%E5%BC%80%E9%A2%91%E9%81%93%E7%9A%84%E5%B8%96%E5%AD%90%EF%BC%9F"><span class="toc-number">11.8.</span> <span class="toc-text">免费用户怎么搜公开频道的帖子？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%9B%B8%E4%BC%BC%E9%A2%91%E9%81%93%E5%92%8C%E6%8E%A8%E8%8D%90%E9%A2%91%E9%81%93%E6%80%8E%E4%B9%88%E7%94%A8%EF%BC%9F"><span class="toc-number">11.9.</span> <span class="toc-text">相似频道和推荐频道怎么用？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%A8%E8%87%AA%E5%B8%A6%E6%90%9C%E7%B4%A2%E5%AE%89%E5%85%A8%E5%90%97%EF%BC%9F"><span class="toc-number">11.10.</span> <span class="toc-text">用自带搜索安全吗？</span></a></li></ol></li></ol>
+  </article>
+  
+
+
+  
+  
+  
+</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer class="footer">
+  
+<style>
+.site-nav{max-width:1080px;margin:0 auto;padding:26px 20px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 30px;text-align:left;position:relative}
+.site-nav::before{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,rgba(50,115,220,0),rgba(50,115,220,0.3),rgba(50,115,220,0))}
+.site-nav h4{margin:0 0 13px;font-size:14px;color:#2c3e50;font-weight:700;display:flex;align-items:center;gap:8px}
+.site-nav h4::before{content:'';display:inline-block;width:3px;height:14px;border-radius:2px;background:#3273dc;flex:none}
+.site-nav ul{list-style:none;margin:0;padding:0}
+.site-nav li{margin:0 0 9px;transition:transform .18s ease}
+.site-nav li:hover{transform:translateX(3px)}
+.site-nav a{font-size:13px;color:#57636e;text-decoration:none;line-height:1.55;transition:color .15s ease}
+.site-nav a:hover{color:#3273dc}
+@media (max-width:768px){.site-nav{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.site-nav{grid-template-columns:1fr;gap:20px}}
+[data-user-color-scheme='dark'] .site-nav h4{color:#dbe2ea}
+[data-user-color-scheme='dark'] .site-nav a{color:#9aa7b5}
+[data-user-color-scheme='dark'] .site-nav a:hover{color:#6596e5}
+@media (prefers-color-scheme:dark){
+  :root:not([data-user-color-scheme]) .site-nav h4{color:#dbe2ea}
+  :root:not([data-user-color-scheme]) .site-nav a{color:#9aa7b5}
+  :root:not([data-user-color-scheme]) .site-nav a:hover{color:#6596e5}
+}
+</style>
+<div class="site-nav">
+  <div class="site-nav-col">
+    <h4>热门文章</h4>
+    <ul>
+      <li><a href="/clash-guide/">Clash 科学上网完全教程</a></li>
+      <li><a href="/best-vpn/">VPN 推荐 2026：翻墙梯子搭建指南</a></li>
+      <li><a href="/VPN202607/">2026 科学上网保姆级教程</a></li>
+      <li><a href="/clash-verge/">Clash Verge 下载安装教程</a></li>
+      <li><a href="/fanqiang-maomi/">翻墙软件猫咪是什么</a></li>
+      <li><a href="/science-internet-guide/">科学上网方案怎么选：三大方案对比</a></li>
+      <li><a href="/netflix-16yuan/">奈飞 Netflix 合租怎么买便宜</a></li>
+      <li><a href="/vpn-freego/">科学上网完全指南（2026）</a></li>
+      <li><a href="/ai-tools-guide/">AI 工具完全指南 2026</a></li>
+      <li><a href="/ai-coding-agent-guide/">AI 编程工具怎么选 2026</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-col">
+    <h4>实操教程</h4>
+    <ul>
+      <li><a href="/Win-OpenInternet/">Windows 电脑翻墙教程：从零开始</a></li>
+      <li><a href="/ios-open-internet/">iPhone 苹果手机翻墙教程</a></li>
+      <li><a href="/Android-open-internet/">安卓手机翻墙教程</a></li>
+      <li><a href="/clash-linux/">Linux 科学上网教程（mihomo）</a></li>
+      <li><a href="/best-vps/">翻墙软件推荐 2026：VPN 工具下载</a></li>
+      <li><a href="/telegram-register-guide/">Telegram 下载注册教程</a></li>
+      <li><a href="/how-to-signup-chatgpt/">ChatGPT 注册教程</a></li>
+      <li><a href="/chatgpt-plus-buy-guide/">ChatGPT Plus 开通教程</a></li>
+      <li><a href="/clash-subscribe-guide/">Clash 订阅链接导入教程</a></li>
+      <li><a href="/free-fanqiang/">免费翻墙靠谱吗：梯子避坑</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-col">
+    <h4>海外热门</h4>
+    <ul>
+      <li><a href="/Telegram/">Telegram 搜索机器人 Top10</a></li>
+      <li><a href="/telegram-guide/">Telegram 下载注册与中文设置</a></li>
+      <li><a href="/open-app/">翻墙后必下的国外 App</a></li>
+      <li><a href="/video-websites/">国外视频网站盘点</a></li>
+      <li><a href="/GPT-6-Astra/">GPT-6 Astra 使用与购买指南</a></li>
+      <li><a href="/popcorn/">爆米花流媒体五平台合租</a></li>
+      <li><a href="/streaming-bundle-guide/">流媒体合租怎么买总览</a></li>
+      <li><a href="/icloud/">iCloud+ 合租便宜方案</a></li>
+      <li><a href="/steam-guide/">Steam 外服联机指南</a></li>
+      <li><a href="/apple-id-buy-guide/">美区苹果 ID 购买与防封</a></li>
+    </ul>
+  </div>
+  <div class="site-nav-col">
+    <h4>真实测评</h4>
+    <ul>
+      <li><a href="/magic-vpn/">科学上网实用攻略2026</a></li>
+      <li><a href="/yzhx-vpn/">一枝红杏机场实测</a></li>
+      <li><a href="/kuaili-review/">快狸机场怎么样</a></li>
+      <li><a href="/choose2/">Clash 机场怎么选避坑</a></li>
+      <li><a href="/goingbus/">环球巴士合租平台实测</a></li>
+      <li><a href="/ai-llm-buy-guide/">AI 大模型怎么买便宜：合租充值教程</a></li>
+      <li><a href="/accounts-google/">谷歌账号(Gmail)注册与购买</a></li>
+      <li><a href="/Netflix-VPN/">Netflix VPN 推荐</a></li>
+      <li><a href="/airport-rate-guide/">机场倍率与流量怎么算</a></li>
+      <li><a href="/double-11-vpn-guide/">双11 机场优惠折扣攻略</a></li>
+    </ul>
+  </div>
+</div>
+
+  <div class="footer-meta">
+    <div class="footer-meta-divider"></div>
+    <div class="footer-meta-main">
+      <span>Copyright ©
+        
+        2020 -
+        
+        2026
+      </span>
+      <a href="/" class="footer-site-link">科&nbsp;学&nbsp;上&nbsp;网</a>
+      <span class="footer-meta-sep">|</span>
+      <span class="footer-friend">友情链接</span>
+      <a href="https://aikits.cc/" rel="external nofollow noreferrer" class="footer-friend-link" target="_blank">AI冲浪指南</a>
+    </div>
+
+    
+    <div class="footer-meta-main footer-meta-stats">
+      <span>全站总访问量</span>
+      <span class="footer-stats-num">121.7 万+</span>
+    </div>
+    
+
+    
+  </div>
+
+  
+  
+</footer>
+
+  <a role="button" id="scrollbutton" class="basebutton" >
+  <i class="iconfont icon-arrowleft button-icon"></i>
+</a>
+<a role="button" id="menubutton" class="basebutton">
+  <i class="iconfont icon-menu button-icon"></i>
+</a>
+<a role="button" id="popbutton" class="basebutton">
+  <i class="iconfont icon-expand button-icon"></i>
+</a>
+<a role="button" id="darkbutton" class="basebutton darkwidget">
+  <i class="iconfont icon-weather button-icon"></i>
+</a>
+<a role="button" id="searchbutton" class="basebutton searchwidget">
+  <i class="iconfont icon-search button-icon"></i>
+</a>
+
+  
+  
+  
+  <script>
+  var addImgLayout = function () {
+    var img = document.querySelectorAll('.post-content img');
+    var i;
+    for (i = 0; i < img.length; i++) {
+      var wrapper = document.createElement('a');
+      wrapper.setAttribute('data-fslightbox', 'gallery');
+      wrapper.setAttribute('href', img[i].getAttribute('data-src'));
+      wrapper.style.cssText = 'width: 100%; display: flex; justify-content: center;';
+      img[i].before(wrapper);
+      wrapper.append(img[i]);
+    }
+    refreshFsLightbox();
+  }
+</script>
+<script>loadScript("/js/lib/fslightbox.min.js", addImgLayout)</script>
+  
+  
+  
+<script src="/js/main.js"></script>
+
+  
+  <script>
+    var addLazyload = function () {
+      var observer = lozad('.lozad', {
+        load: function (el) {
+          el.srcset = el.getAttribute('data-src');
+        },
+        loaded: function (el) {
+          el.classList.add('loaded');
+        }
+      });
+      observer.observe();
+    }
+  </script>
+  <script>loadScript("/js/lib/lozad.min.js", addLazyload)</script>
+  
+  
+  <script>
+    var googleAnalytics = function() {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-178024758-1');
+    }
+  </script>
+  <script>loadScript("https://www.googletagmanager.com/gtag/js?id=" + "UA-178024758-1", googleAnalytics)</script>
+  
+<script async>window.onload=function(){var a=document.createElement('script'),b=document.getElementsByTagName('script')[0];a.type='text/javascript',a.async=!0,a.src='/sw-register.js?v='+Date.now(),b.parentNode.insertBefore(a,b)};</script></body></html>
